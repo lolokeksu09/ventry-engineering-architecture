@@ -170,6 +170,20 @@ def main():
             expect(page.get_by_text("ECC · Fixture gate",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors, errors
+            page.evaluate("""() => {
+                window.__blockedTest = 0;
+                window.__policyViolations = [];
+                document.addEventListener("securitypolicyviolation", e => {
+                    window.__policyViolations.push(e.effectiveDirective);
+                });
+                const script = document.createElement("script");
+                script.textContent = "window.__blockedTest = 1";
+                document.body.append(script);
+            }""")
+            page.wait_for_function("window.__policyViolations.some(x => x.startsWith('script-src'))")
+            assert page.evaluate("window.__blockedTest === 0"), "unapproved inline script executed"
+            assert not errors, errors
+            print("PASS Chromium CSP blocks unapproved inline script")
             print("PASS Chromium populated GitHub snapshot, acceptance evidence and quality fixture")
             page.close()
         browser.close()
