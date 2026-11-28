@@ -58,6 +58,17 @@ def main():
                 page.locator(f'nav button[data-key="{key}"]').click()
                 expect(page.locator(".entry")).to_have_count(len(data[key]))
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), key + " overflow"
+            page.locator('nav button[data-key="integrations"]').click()
+            expect(page.locator("#heading")).to_have_text("Интеграции")
+            expect(page.locator(".integration-card")).to_have_count(len(data["engines"]))
+            expect(page.get_by_role("heading",name="Снимок публичных репозиториев")).to_be_visible()
+            page.get_by_role("searchbox").fill("OpenPencil")
+            page.locator('.integration-card details[data-integration="openpencil"] summary').click()
+            expect(page.locator('details[data-integration="openpencil"]')).to_contain_text("История приёмки")
+            page.locator('.integration-card').filter(has=page.get_by_role("heading",name="OpenPencil",exact=True)).get_by_text("Данные GitHub",exact=True).click()
+            expect(page.locator('.integration-card').filter(has=page.get_by_role("heading",name="OpenPencil",exact=True))).to_contain_text("Доступность")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "integration overflow"
+            page.screenshot(path=str(screenshots / f"integrations-{width}.png"))
             page.locator('nav button[data-key="architecture"]').click()
             page.screenshot(path=str(screenshots / f"architecture-{width}.png"))
             assert not errors, errors
