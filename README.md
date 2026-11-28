@@ -1,6 +1,6 @@
 # Ventry Engineering — Master Architecture
 
-**Версия документа:** 0.5 · 28.11.2026  
+**Версия документа:** 0.6 · 28.11.2026  
 **Статус:** проект целевой архитектуры, не отчёт о завершённой интеграции.  
 **Предназначение:** единая точка входа для дальнейшей работы в ChatGPT Work, Codex и GitHub.  
 **Репозиторий:** `lolokeksu09/ventry-engineering-architecture` (public, documentation-only).
@@ -20,13 +20,16 @@
 | [Status & handoff](docs/STATUS.md) | Точка возобновления разработки |
 | [Decisions](docs/DECISIONS.md) | Архитектурные решения |
 
-## Architecture Command Center (v0.5)
+## Architecture Command Center (v0.6)
 
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Machine-readable registries](registry/README.md)
 - [Orchestration](docs/ORCHESTRATION.md) · [Infrastructure](docs/INFRASTRUCTURE.md) · [Threat model](docs/THREAT-MODEL.md)
 - [Benchmarks](docs/BENCHMARKS.md) · [Upstream policy](docs/UPSTREAM-POLICY.md) · [Cost model](docs/COST-MODEL.md) · [Recovery](docs/RECOVERY.md) · [MONOLITH pilot](docs/PILOT-MONOLITH.md)
 
 Registry and schemas describe existing repositories and planned candidates; they do not prove runtime integration. The static dashboard is generated from the registry; no production controls are exposed. It includes a responsive catalog, expandable architecture tree, dependency navigation, Russian status labels and detailed evidence fields. Pages builds and tests the exact main revision before deployment. The architecture catalog and stage narrative remain in this README; machine-readable stage prerequisites live in the registry. See registry instructions for validation and Pages publication.
+
+
+Публичная панель v0.6 добавляет ежедневный снимок GitHub, историю до 14 дней и отдельный раздел инженерной приёмки. Подробнее: [GitHub Sync](docs/GITHUB-SYNC.md). Данные CI и релизов не повышают статус интеграции автоматически.
 
 ## 1. Цель и границы
 

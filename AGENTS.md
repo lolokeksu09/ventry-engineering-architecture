@@ -20,6 +20,9 @@ This repository is the public architecture and planning record, not a deployment
 - Preserve a single owner per capability; compare alternatives before adding dependencies. CI checks, runtime engines, skills and reference examples are different classes.
 - When reporting completion, state changes, exact evidence, blockers and assumptions. A queued or skipped check is NOT RUN, never PASS.
 
+## Public dashboard
+Keep GitHub observations separate from engineering acceptance evidence. Do not promote statuses from CI or release metadata. Maintain snapshot allowlists, unknown states and the no-secrets public boundary; see [GitHub Sync](docs/GITHUB-SYNC.md).
+
 ## Navigation
 - [Architecture and roadmap](README.md)
 - [Agent workflow and skill routing](docs/AGENT-WORKFLOW.md)

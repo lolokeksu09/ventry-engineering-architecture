@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6 — Integration Control Center
+- Daily and main-push public GitHub metadata snapshot with bounded aggregate history.
+- Latest stable releases for public catalog; default-branch HEAD, recent CI, open issue and PR samples for owned public repositories.
+- Integration center with independent evidence records, linked stage gates and unknown states.
+- Offline fixture regression tests and mobile/desktop browser coverage. No runtime engine integration or promotion.
+
 ## 0.5 — Command Center
 - Responsive AMOLED catalog and architecture tree with group/status/search filtering.
 - Engine evidence details, localized labels, linked stage prerequisites and component navigation.
