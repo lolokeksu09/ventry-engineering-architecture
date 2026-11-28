@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7 — Dependency Graph
+- Directed graph derived from the canonical registries; engine, capability and stage nodes.
+- Interactive incoming/outgoing neighborhood, node search, relationship filters, back navigation and catalog drill-down.
+- Transitive prerequisites for stages only; no invented runtime dependencies.
+- Unit and Chromium regression coverage; existing registry statuses unchanged.
+
 ## 0.6 — Integration Control Center
 - Daily and main-push public GitHub metadata snapshot with bounded aggregate history.
 - Latest stable releases for public catalog; default-branch HEAD, recent CI, open issue and PR samples for owned public repositories.
