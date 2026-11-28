@@ -1,0 +1,14 @@
+# Registry format
+
+These five .yaml files use the strict JSON-compatible subset of YAML 1.2, deliberately avoiding implicit YAML types and parser ambiguity. Edit as JSON. Schemas in [schemas](../schemas/engine.schema.json) validate structure. Registry statuses refer to planning evidence, not live service readiness. The README catalog and registry engine URLs must match. Capability owners are proposed until verified. Stage dependencies are planning dependencies, not runtime service dependencies.
+
+Run from repository root:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m scripts.validate_registry
+python -m unittest discover -s tests -v
+python -m scripts.generate_dashboard
+```
+
+Open generated dist/index.html locally. CI uploads the same output as an artifact. To publish Pages, enable GitHub Actions as the Pages source in repository Settings, then run Publish architecture dashboard on main. It has no production endpoints, secrets or mutation capabilities. Upstream availability runs weekly and on demand; it reports metadata only.

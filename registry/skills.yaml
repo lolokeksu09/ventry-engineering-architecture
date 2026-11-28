@@ -1,0 +1,67 @@
+[
+  {
+    "id": "brainstorming",
+    "role": "New product and unresolved design",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "writing-plans",
+    "role": "Dependent and risky planning",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "executing-plans",
+    "role": "Approved plan execution",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "systematic-debugging",
+    "role": "Reproducible faults",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "test-driven-development",
+    "role": "Behavior regressions",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "android-architecture-data",
+    "role": "Android architecture",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "android-compose-ui",
+    "role": "Compose UI",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "android-build-release",
+    "role": "Android builds and releases",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "android-device-qa",
+    "role": "Android device testing",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "agent-harness-audit",
+    "role": "Agent and permissions audit",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "verification-before-completion",
+    "role": "Evidence and completion",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "requesting-code-review",
+    "role": "Independent review",
+    "status": "host-availability-check-required"
+  },
+  {
+    "id": "finishing-a-development-branch",
+    "role": "Branch handoff",
+    "status": "host-availability-check-required"
+  }
+]

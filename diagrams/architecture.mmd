@@ -1,0 +1,23 @@
+flowchart TD
+  U[ChatGPT / Codex / Sites] --> G[Protected MCP Gateway]
+  G --> A[Authorization / policy / tool registry / audit]
+  A --> M[Project memory and specifications]
+  A --> Q[Durable job orchestration]
+  A --> I[Read-only code and documentation tools]
+  Q --> X[Isolated execution workers]
+  X --> D[Design Studio]
+  X --> C[Code Intelligence and implementation]
+  X --> W[Web QA]
+  X --> N[Android Lab]
+  X --> S[Security and quality gates]
+  W --> V[Evidence and release gate]
+  N --> V
+  S --> V
+  D --> V
+  C --> V
+  V -->|failed| Q
+  V -->|passed and authorized| B[GitHub PR / CI / release / APK]
+  B --> M
+  X --> O[Telemetry and artifacts]
+  G --> O
+  Q --> O

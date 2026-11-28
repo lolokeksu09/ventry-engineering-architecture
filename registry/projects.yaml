@@ -1,0 +1,58 @@
+[
+  {
+    "id": "monolith",
+    "name": "MONOLITH",
+    "role": "Proposed Android launcher pilot",
+    "url": "https://github.com/lolokeksu09/MONOLITH",
+    "status": "public-repository-exists",
+    "pilot": true
+  },
+  {
+    "id": "ventry",
+    "name": "Ventry",
+    "role": "Product website and services",
+    "url": "https://github.com/lolokeksu09/Ventry",
+    "status": "public-repository-exists",
+    "pilot": false
+  },
+  {
+    "id": "dolg-book",
+    "name": "dolg-book",
+    "role": "Android debt ledger",
+    "url": "https://github.com/lolokeksu09/dolg-book",
+    "status": "public-repository-exists",
+    "pilot": false
+  },
+  {
+    "id": "legion-control",
+    "name": "Legion-Control",
+    "role": "Android utility",
+    "url": "https://github.com/lolokeksu09/Legion-Control",
+    "status": "public-repository-exists",
+    "pilot": false
+  },
+  {
+    "id": "vitrum",
+    "name": "Vitrum",
+    "role": "Repository-oriented product",
+    "url": "https://github.com/lolokeksu09/Vitrum",
+    "status": "public-repository-exists",
+    "pilot": false
+  },
+  {
+    "id": "monolith-tv",
+    "name": "MONOLITH-TV",
+    "role": "Android TV launcher",
+    "url": "https://github.com/lolokeksu09/MONOLITH-TV",
+    "status": "public-repository-exists",
+    "pilot": false
+  },
+  {
+    "id": "skill-benchmark-lab",
+    "name": "Skill-Benchmark-Lab",
+    "role": "Skill evaluation",
+    "url": "https://github.com/lolokeksu09/Skill-Benchmark-Lab",
+    "status": "public-repository-exists",
+    "pilot": false
+  }
+]

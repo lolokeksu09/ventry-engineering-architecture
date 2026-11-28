@@ -1,0 +1,8 @@
+flowchart TD
+  U[Authorized task] --> Q[Coordinator]
+  Q --> W[Isolated worker]
+  W --> V[Verification]
+  V -->|failed within budget| Q
+  V -->|passed and authorized| D[Delivery]
+  Q --> C[Cancellation or recovery]
+  D --> H[Evidence and handoff]
