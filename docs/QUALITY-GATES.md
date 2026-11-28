@@ -13,10 +13,27 @@ Use risk-proportionate checks. For each required gate record PASS, FAIL, NOT RUN
 | Web | Real browser path, relevant viewport/state, accessible interaction, error case, screenshot where applicable |
 | Backend/API | Real representative contract tests, authorization, error cases and relevant migration/rollback checks |
 | AI execution | Real task fixture, tool authorization, injection resistance, cancellation/recovery and bounded retries |
+| CI/CD efficiency | Baseline, critical path, cache and duplicate-build review, applicable optimization, comparable cold/warm measurements and preserved mandatory gates |
 | Release | Final commit, required CI, correct signed artifact/version/digest and compatibility checks |
 | Deployment | Deployed revision, live smoke and health checks, rollback/recovery evidence |
 
 A successful build is not a device test. A successful mock is not proof of upstream integration. A successful request is not proof of authorization enforcement. A screenshot is not proof of functionality. For failures fix root cause in scope, rerun affected gates, and disclose unresolved findings.
+
+## CI/CD efficiency standard (mandatory for architecture audits)
+
+Treat CI/CD as an engineering subsystem, not merely a pass/fail badge. Apply this review to every Ventry project; Android-specific items are N/A with rationale for other stacks. Implementation belongs in the responsible component repository, after its active release gate is complete.
+
+- Inventory workflows, triggers, required check names, runners, dependencies, build variants, artifact consumers and trust boundaries. Measure queue, setup, build, emulator boot, test, signing and upload durations separately; identify the critical path and wasted duplicate work.
+- Use supported Gradle dependency/build caches, Android SDK provisioning/cache where beneficial, and Rust Cargo registry/git/build caches with compatibility keys (OS, architecture, toolchain, lockfiles, target and build inputs). Avoid duplicating runner-provided caches; measure restore/save overhead. Never cache secrets, signing material or customer data.
+- For Android emulator jobs, prefer a reusable clean AVD snapshot created before APK installation. Key by OS, emulator/system-image versions, API, ABI, device profile and snapshot settings. Restore on cache hit, provision on miss, and provide a clean boot fallback. Do not save post-test state. Verify clean app data, isolation, KVM and successful boot; keep required instrumentation and UI assertions intact.
+- Parallelize independent checks where runner capacity permits; consider sharding only isolated scenarios. Keep dependency and security gates, cancellation rules and required check names correct; never replace real device interaction with a mock or suppress failing tests.
+- Build once per exact source revision and compatible configuration/variant/toolchain/trust boundary where feasible; reuse immutable artifacts with provenance, SHA and digest validation. Debug, staging and owner-signed production candidates are not interchangeable. Never sign untrusted PR artifacts or expose release credentials to PR jobs. Keep final signed-candidate verification on the exact authorized main revision.
+- Compare cold and warm runs with equivalent workload and runner class, recording wall time, queue time, runner minutes, cache hit/miss, artifact identity and test coverage; use multiple runs where feasible. Report regressions and tradeoffs, not invented savings. Set improvement targets from measured bottlenecks.
+- Roll out in focused PRs after active release chains finish, starting with the largest measured bottleneck. Retain the old workflow or a cold-path fallback for rollback; do not mutate a running release, weaken gates, change signing identity or deploy to production as part of CI optimization.
+
+Acceptance: an architecture audit must explicitly record CI/CD findings and prioritized corrective actions (or N/A with rationale). A CI optimization is complete only with exact-revision evidence of unchanged mandatory coverage and measured before/after behavior, including the cold path and cache-hit path where relevant. If measurements are unavailable, record NOT RUN rather than claiming acceleration. A shared reusable workflow is justified only after compatible project contracts are established and a pilot is verified.
+
+References: [GitHub Actions dependency caching](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows), [Gradle setup action](https://github.com/gradle/actions/tree/main/setup-gradle), [Android emulator runner](https://github.com/ReactiveCircus/android-emulator-runner), [GitHub Actions artifacts](https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts).
 
 ## Evidence record
 Record in the responsible PR, issue or approved private operational log:
