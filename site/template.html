@@ -37,7 +37,7 @@ const linkOk=url=>{try{const u=new URL(url);return u.protocol==="https:"&&u.host
 const link=(url,label)=>{const a=make("a",label);a.href=url;a.rel="noopener noreferrer";return a};
 const sections={architecture:["Архитектура","Группы и компоненты"],engines:["Движки","Каталог и состояние интеграций"],dependencies:["План","Зависимости и критерии приёмки"],capabilities:["Возможности","Предлагаемые владельцы"],skills:["Навыки","Профили маршрутизации"],projects:["Проекты","Публичные репозитории"]};
 let current="architecture";
-let opened=new Set(Object.keys(L.groups));
+let opened=new Set(['foundation']);
 let expandEngine=null;
 const counts=[["Компоненты",data.engines.length],["Существующие репозитории",data.engines.filter(e=>e.status==="existing").length],["Кандидаты",data.engines.filter(e=>["proposed","optional"].includes(e.status)).length],["Проверенные интеграции",data.engines.filter(e=>["verified","production-ready"].includes(e.status)).length]];
 for(const [label,value] of counts){const el=make("div",undefined,"metric");el.append(make("strong",value),make("span",label));$("metrics").append(el)}
