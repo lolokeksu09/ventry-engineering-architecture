@@ -1,9 +1,13 @@
 """Rendered browser smoke tests for the generated static dashboard."""
 import json
+import sys
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.generate_dashboard import render
 
 def main():
     data = {key: json.loads((ROOT / 'registry' / f'{key}.yaml').read_text(encoding='utf-8'))
@@ -73,6 +77,45 @@ def main():
             page.screenshot(path=str(screenshots / f"architecture-{width}.png"))
             assert not errors, errors
             print(f"PASS Chromium {width}x{height}: tree, detail, search, filters, empty state, roadmap, all sections, no horizontal overflow or uncaught errors")
+            page.close()
+        # A separate synthetic page exercises populated observations without publishing fixtures.
+        at="2026-11-28T17:00:00Z"
+        revision="a"*40
+        row={"repo":"lolokeksu09/ecc","availability":"available","metadata_result":"ok",
+             "default_branch":"main","updated_at":at,"pushed_at":at,"open_issues_and_prs":3,
+             "release_result":"ok","release":{"id":12,"tag":"v-fixture","published_at":at},
+             "head_result":"ok","head_sha":revision,"ci_result":"ok",
+             "runs":[{"id":42,"head_sha":revision,"status":"completed","conclusion":"success","updated_at":at}],
+             "issues_result":"ok","issues":[{"number":5,"updated_at":at}],"prs_result":"ok","prs":[{"number":8,"updated_at":at}]}
+        summary={"at":at,"total":1,"available":1,"archived":0,"unverified":0}
+        snapshot={"version":1,"collected_at":at,"summary":summary,"history":[summary],"repos":{"lolokeksu09/ecc":row}}
+        evidence=[{"engine":"ecc","revision":revision,"at":at,"gate":"Fixture gate","result":"PASS","url":"https://github.com/lolokeksu09/ecc/actions/runs/42"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture=Path(tmp)/"index.html"
+            fixture.write_text(render(data,snapshot,evidence),encoding="utf-8")
+            page=browser.new_page(viewport={"width":360,"height":800})
+            errors=[]
+            page.on("pageerror",lambda exc:errors.append(str(exc)))
+            page.goto(fixture.as_uri())
+            page.locator('nav button[data-key="integrations"]').click()
+            expect(page.locator(".sync-overview")).to_contain_text("2026-11-28 17:00:00 UTC")
+            page.get_by_text("История снимков (до 14 дней)",exact=True).click()
+            expect(page.locator(".sync-overview details")).to_contain_text("Доступны: 1")
+            page.get_by_role("searchbox").fill("ECC")
+            card=page.locator(".integration-card").filter(has=page.get_by_role("heading",name="ECC",exact=True))
+            card.get_by_text("Критерии и свидетельства",exact=True).click()
+            expect(card).to_contain_text("PASS · Fixture gate")
+            expect(card.get_by_role("link",name="Свидетельство")).to_have_attribute("href",evidence[0]["url"])
+            card.get_by_text("Данные GitHub",exact=True).click()
+            expect(card).to_contain_text("v-fixture")
+            expect(card).to_contain_text("Успешно")
+            expect(card.get_by_role("link",name="CI #42")).to_have_attribute("href","https://github.com/lolokeksu09/ecc/actions/runs/42")
+            expect(card.get_by_role("link",name="#5",exact=True)).to_have_attribute("href","https://github.com/lolokeksu09/ecc/issues/5")
+            expect(card.get_by_role("link",name="#8",exact=True)).to_have_attribute("href","https://github.com/lolokeksu09/ecc/pull/8")
+            expect(card).to_contain_text("Репозиторий существует")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "populated integration overflow"
+            assert not errors,errors
+            print("PASS Chromium populated GitHub snapshot and acceptance evidence fixture")
             page.close()
         browser.close()
 
