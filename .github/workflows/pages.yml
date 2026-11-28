@@ -1,16 +1,22 @@
 name: Publish architecture dashboard
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+concurrency:
+  group: architecture-pages
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -18,6 +24,9 @@ jobs:
       - run: python -m scripts.validate_registry
       - run: python -m unittest discover -s tests -v
       - run: python -m scripts.generate_dashboard
+      - run: python -m pip install -r requirements-ui.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_dashboard.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
