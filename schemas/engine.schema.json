@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "name",
+      "url",
+      "role",
+      "notes",
+      "group",
+      "kind",
+      "status",
+      "revision",
+      "evidence"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "role": {
+        "type": "string",
+        "minLength": 1
+      },
+      "notes": {
+        "type": "string",
+        "minLength": 1
+      },
+      "group": {
+        "enum": [
+          "foundation",
+          "intelligence",
+          "design",
+          "android-web",
+          "quality-security"
+        ]
+      },
+      "kind": {
+        "enum": [
+          "owned-repository",
+          "reference",
+          "skill",
+          "library",
+          "ci-tool",
+          "candidate-tool",
+          "component"
+        ]
+      },
+      "status": {
+        "enum": [
+          "existing",
+          "proposed",
+          "optional",
+          "reference",
+          "evaluated",
+          "integrated",
+          "verified",
+          "production-ready",
+          "rejected"
+        ]
+      },
+      "revision": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "evidence": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "uniqueItems": true
+}

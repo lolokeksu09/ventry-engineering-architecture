@@ -1,0 +1,135 @@
+[
+  {
+    "id": 0,
+    "name": "Inventory",
+    "depends_on": [],
+    "engines": [
+      "ecc",
+      "repomix",
+      "playwright-mcp",
+      "maestro",
+      "toolkit"
+    ],
+    "gate": "Verified current inventory and blockers",
+    "status": "planned"
+  },
+  {
+    "id": 1,
+    "name": "Foundation",
+    "depends_on": [
+      0
+    ],
+    "engines": [
+      "ecc",
+      "maestro",
+      "toolkit"
+    ],
+    "gate": "HTTPS, auth positive/negative, emulator and Sentry E2E",
+    "status": "planned"
+  },
+  {
+    "id": 2,
+    "name": "Code Intelligence",
+    "depends_on": [
+      1
+    ],
+    "engines": [
+      "serena",
+      "ast-grep",
+      "context7",
+      "openspec"
+    ],
+    "gate": "Scoped Kotlin refactor with regression evidence",
+    "status": "planned"
+  },
+  {
+    "id": 3,
+    "name": "Design QA",
+    "depends_on": [
+      1
+    ],
+    "engines": [
+      "xias",
+      "impeccable",
+      "openpencil"
+    ],
+    "gate": "Web defect fixture and editable layout export; security gate",
+    "status": "planned"
+  },
+  {
+    "id": 4,
+    "name": "Android Lab",
+    "depends_on": [
+      1
+    ],
+    "engines": [
+      "mobile-mcp",
+      "konsist",
+      "detekt",
+      "roborazzi",
+      "perfetto"
+    ],
+    "gate": "Device, screenshot and performance baseline",
+    "status": "planned"
+  },
+  {
+    "id": 5,
+    "name": "Security and AI Quality",
+    "depends_on": [
+      1
+    ],
+    "engines": [
+      "open-policy-agent",
+      "semgrep",
+      "gitleaks",
+      "trivy",
+      "osv-scanner",
+      "promptfoo",
+      "mcp-inspector",
+      "langfuse"
+    ],
+    "gate": "Deny cases, redaction, contract and AI fixtures",
+    "status": "planned"
+  },
+  {
+    "id": 6,
+    "name": "Execution",
+    "depends_on": [
+      2,
+      5
+    ],
+    "engines": [
+      "openhands-sdk",
+      "langgraph",
+      "temporal"
+    ],
+    "gate": "Bounded execution, recovery, cancellation and isolation",
+    "status": "planned"
+  },
+  {
+    "id": 7,
+    "name": "Unified pilot",
+    "depends_on": [
+      3,
+      4,
+      6
+    ],
+    "engines": [],
+    "gate": "MONOLITH task to verified APK and handoff",
+    "status": "planned"
+  },
+  {
+    "id": 8,
+    "name": "Expansion",
+    "depends_on": [
+      7
+    ],
+    "engines": [
+      "opendesign",
+      "deepwiki-open",
+      "dagger"
+    ],
+    "gate": "Measured benefit, compatibility and rollback",
+    "status": "planned"
+  }
+]

@@ -1,6 +1,6 @@
 # Ventry Engineering — Master Architecture
 
-**Версия документа:** 0.3 · 28.11.2026  
+**Версия документа:** 0.4 · 28.11.2026  
 **Статус:** проект целевой архитектуры, не отчёт о завершённой интеграции.  
 **Предназначение:** единая точка входа для дальнейшей работы в ChatGPT Work, Codex и GitHub.  
 **Репозиторий:** `lolokeksu09/ventry-engineering-architecture` (public, documentation-only).
@@ -19,6 +19,14 @@
 | [Quality gates](docs/QUALITY-GATES.md) | Проверки и свидетельства |
 | [Status & handoff](docs/STATUS.md) | Точка возобновления разработки |
 | [Decisions](docs/DECISIONS.md) | Архитектурные решения |
+
+## Architecture Control Center (v0.4)
+
+- [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Machine-readable registries](registry/README.md)
+- [Orchestration](docs/ORCHESTRATION.md) · [Infrastructure](docs/INFRASTRUCTURE.md) · [Threat model](docs/THREAT-MODEL.md)
+- [Benchmarks](docs/BENCHMARKS.md) · [Upstream policy](docs/UPSTREAM-POLICY.md) · [Cost model](docs/COST-MODEL.md) · [Recovery](docs/RECOVERY.md) · [MONOLITH pilot](docs/PILOT-MONOLITH.md)
+
+Registry and schemas describe existing repositories and planned candidates; they do not prove runtime integration. The static dashboard is generated from the registry; no production controls are exposed. The architecture catalog and stage narrative remain in this README; machine-readable stage prerequisites live in the registry. See registry instructions for validation and Pages publication.
 
 ## 1. Цель и границы
 

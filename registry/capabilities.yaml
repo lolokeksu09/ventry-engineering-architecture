@@ -1,0 +1,186 @@
+[
+  {
+    "id": "gateway",
+    "name": "MCP routing and policy",
+    "primary": "ecc",
+    "related": [],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "memory",
+    "name": "Project memory",
+    "primary": "ecc",
+    "related": [
+      "deepwiki-open"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "repo-context",
+    "name": "Repository packaging",
+    "primary": "repomix",
+    "related": [],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "semantic-code",
+    "name": "Symbol-aware code operations",
+    "primary": "serena",
+    "related": [
+      "ast-grep"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "documentation",
+    "name": "Current library documentation",
+    "primary": "context7",
+    "related": [],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "requirements",
+    "name": "Specifications and acceptance",
+    "primary": "openspec",
+    "related": [
+      "github-spec-kit"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "design-layout",
+    "name": "Editable design layouts",
+    "primary": "openpencil",
+    "related": [
+      "opendesign",
+      "penpot"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "design-audit",
+    "name": "Web design quality",
+    "primary": "xias",
+    "related": [
+      "impeccable"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "android-interaction",
+    "name": "Android scripted QA",
+    "primary": "maestro",
+    "related": [
+      "mobile-mcp"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "android-architecture",
+    "name": "Kotlin architecture checks",
+    "primary": "konsist",
+    "related": [
+      "detekt"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "android-visual",
+    "name": "Android screenshot QA",
+    "primary": "roborazzi",
+    "related": [
+      "paparazzi"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "android-performance",
+    "name": "Android performance traces",
+    "primary": "perfetto",
+    "related": [
+      "leakcanary"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "web-interaction",
+    "name": "Browser QA",
+    "primary": "playwright-mcp",
+    "related": [
+      "argos",
+      "reg-suit"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "web-accessibility",
+    "name": "Web accessibility",
+    "primary": "axe-core",
+    "related": [],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "security-sast",
+    "name": "Static security checks",
+    "primary": "semgrep",
+    "related": [],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "security-secrets",
+    "name": "Secret detection",
+    "primary": "gitleaks",
+    "related": [],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "security-dependencies",
+    "name": "Dependency vulnerability checks",
+    "primary": "osv-scanner",
+    "related": [
+      "trivy"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "error-monitoring",
+    "name": "Error monitoring",
+    "primary": "toolkit",
+    "related": [],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "agent-evaluation",
+    "name": "AI evaluation",
+    "primary": "promptfoo",
+    "related": [
+      "langfuse"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "agent-execution",
+    "name": "Isolated engineering execution",
+    "primary": "openhands-sdk",
+    "related": [
+      "e2b"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "orchestration",
+    "name": "Agent workflow coordination",
+    "primary": "langgraph",
+    "related": [
+      "temporal"
+    ],
+    "state": "proposed-ownership"
+  },
+  {
+    "id": "delivery",
+    "name": "Reproducible CI pipeline",
+    "primary": "dagger",
+    "related": [],
+    "state": "proposed-ownership"
+  }
+]
