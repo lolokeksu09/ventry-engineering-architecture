@@ -1,0 +1,38 @@
+name: Engine integration
+description: Evaluate or integrate a candidate with measurable acceptance criteria
+title: "[Integration] "
+body:
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and upstream repository
+    validations:
+      required: true
+  - type: textarea
+    id: capability
+    attributes:
+      label: Capability gap and existing alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Scope, dependencies, owner and proposed revision
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria (positive and negative fixtures, evidence)
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: License, security, resource budgets and rollback
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Current status, blockers and next action

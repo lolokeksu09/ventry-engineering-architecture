@@ -1,0 +1,26 @@
+name: Engineering work package
+description: Track architecture, design, QA or delivery work
+title: "[Work] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal, target repository and scope
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies, current revision and constraints
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks and acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification, evidence, risks and rollback
+    validations:
+      required: true

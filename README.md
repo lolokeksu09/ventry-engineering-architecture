@@ -1,9 +1,24 @@
 # Ventry Engineering — Master Architecture
 
-**Версия документа:** 0.2 · 28.11.2026  
+**Версия документа:** 0.3 · 28.11.2026  
 **Статус:** проект целевой архитектуры, не отчёт о завершённой интеграции.  
 **Предназначение:** единая точка входа для дальнейшей работы в ChatGPT Work, Codex и GitHub.  
 **Репозиторий:** `lolokeksu09/ventry-engineering-architecture` (public, documentation-only).
+
+## Рабочие документы
+
+Начинай работу с [AGENTS.md](AGENTS.md). Этот README остаётся каноническим архитектурным планом.
+
+| Документ | Назначение |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Правила работы агентов |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Ведение изменений, Issues и PR |
+| [SECURITY.md](SECURITY.md) | Границы доступа и публичной информации |
+| [Agent workflow](docs/AGENT-WORKFLOW.md) | Маршрутизация навыков и жизненный цикл задач |
+| [Integration contract](docs/INTEGRATION.md) | Контракт и приёмка движков |
+| [Quality gates](docs/QUALITY-GATES.md) | Проверки и свидетельства |
+| [Status & handoff](docs/STATUS.md) | Точка возобновления разработки |
+| [Decisions](docs/DECISIONS.md) | Архитектурные решения |
 
 ## 1. Цель и границы
 
