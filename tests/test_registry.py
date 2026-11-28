@@ -22,7 +22,7 @@ class RegistryTests(unittest.TestCase):
             invariants(self.data)
 
     def test_unproven_promotion(self):
-        self.data["engines"][0]["status"] = "verified"
+        self.data["engines"][0].update(status="verified", revision=None, evidence=None)
         with self.assertRaisesRegex(ValueError, "requires revision and evidence"):
             invariants(self.data)
 
@@ -32,11 +32,12 @@ class RegistryTests(unittest.TestCase):
             invariants(self.data)
 
     def test_cycle(self):
-        self.data["dependencies"][0]["depends_on"] = [1]
+        self.data["dependencies"][0].update(status="planned", depends_on=[1])
         with self.assertRaisesRegex(ValueError, "dependency cycle"):
             invariants(self.data)
 
     def test_unfinished_prerequisite(self):
+        self.data["dependencies"][0]["status"] = "planned"
         self.data["dependencies"][1]["status"] = "verified"
         with self.assertRaisesRegex(ValueError, "unfinished prerequisite"):
             invariants(self.data)

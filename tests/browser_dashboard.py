@@ -8,10 +8,13 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.generate_dashboard import render
+from scripts.dependency_graph import build_graph
+from scripts.workflow_center import build_workflow
 
 def main():
     data = {key: json.loads((ROOT / 'registry' / f'{key}.yaml').read_text(encoding='utf-8'))
             for key in ('engines', 'dependencies', 'capabilities', 'skills', 'projects')}
+    tasks = build_workflow(data, build_graph(data))["tasks"]
     group_count = len({row['group'] for row in data['engines']})
     out = ROOT / "dist"
     screenshots = ROOT / "browser-evidence"
@@ -39,9 +42,9 @@ def main():
             expect(page.locator('details[data-engine="ecc"] a')).to_have_attribute("href", "https://github.com/lolokeksu09/ECC")
             page.get_by_role("button", name="Сбросить").click()
             expect(page.locator(".entry")).to_have_count(len(data["engines"]))
-            page.get_by_role("combobox", name="Статус").select_option("existing")
-            expect(page.locator(".entry")).to_have_count(sum(e["status"] == "existing" for e in data["engines"]))
-            expect(page.locator(".entry").first).to_contain_text("Репозиторий существует")
+            page.get_by_role("combobox", name="Статус").select_option("integrated")
+            expect(page.locator(".entry")).to_have_count(sum(e["status"] == "integrated" for e in data["engines"]))
+            expect(page.locator(".entry").first).to_contain_text("Подключён")
             page.get_by_role("searchbox").fill("__no_such_component_fixture__")
             expect(page.get_by_text("Ничего не найдено")).to_be_visible()
             page.get_by_role("button", name="Сбросить").click()
@@ -120,11 +123,14 @@ def main():
             page.locator('nav button[data-key="workflow"]').click()
             expect(page.locator("#heading")).to_have_text("Задачи")
             expect(page.locator(".work-task")).to_have_count(len(data["dependencies"]))
-            expect(page.locator('.work-task[data-task="0"]')).to_contain_text("Можно планировать")
+            labels = {"ready": "Можно планировать", "blocked": "Заблокировано", "active": "В работе", "complete": "Принято"}
+            for task in tasks:
+                expect(page.locator(f'.work-task[data-task="{task["id"]}"]')).to_contain_text(labels[task["state"]])
             expect(page.locator('.work-task[data-task="8"]')).to_contain_text("Заблокировано")
             page.get_by_role("combobox",name="Состояние задачи").select_option("ready")
-            expect(page.locator(".work-task")).to_have_count(1)
-            page.locator('.work-task[data-task="0"]').get_by_role("button",name="Рабочий пакет").click()
+            expect(page.locator(".work-task")).to_have_count(sum(t["state"] == "ready" for t in tasks))
+            page.get_by_role("combobox",name="Состояние задачи").select_option("")
+            page.locator('.work-task[data-task="1"]').get_by_role("button",name="Рабочий пакет").click()
             assert "Критерий приёмки" in page.locator("#work-draft").input_value()
             draft=page.get_by_role("link",name="Открыть черновик Issue на GitHub")
             assert draft.get_attribute("href").startswith("https://github.com/lolokeksu09/ventry-engineering-architecture/issues/new?")
@@ -180,7 +186,7 @@ def main():
             expect(card.get_by_role("link",name="CI #42")).to_have_attribute("href","https://github.com/lolokeksu09/ecc/actions/runs/42")
             expect(card.get_by_role("link",name="#5",exact=True)).to_have_attribute("href","https://github.com/lolokeksu09/ecc/issues/5")
             expect(card.get_by_role("link",name="#8",exact=True)).to_have_attribute("href","https://github.com/lolokeksu09/ecc/pull/8")
-            expect(card).to_contain_text("Репозиторий существует")
+            expect(card).to_contain_text("Подключён")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "populated integration overflow"
             assert not errors,errors
             page.locator('nav button[data-key="quality"]').click()

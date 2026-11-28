@@ -14,4 +14,4 @@ The dependency registry ([dependencies.yaml](registry/dependencies.yaml)) owns s
 | 7 | Unified pilot | 3, 4, 6 |
 | 8 | Expansion | 7 |
 
-Start with Stage 0 inventory. Expand only after an evidenced capability gap. Use the dashboard and validator rather than maintaining parallel progress percentages.
+Resume from [STATUS](docs/STATUS.md). The [registry](registry/dependencies.yaml) supplies live stage states and computed prerequisites to the dashboard. Foundation acceptance is required before the three next stages. Expand only after an evidenced capability gap.

@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "engine": "ecc",
+    "revision": "38799a364b2a015d92c10e720a12de61dff9c781",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Real project memory_doctor through the installed private plugin in ordinary ChatGPT Plus; empty vault",
+    "result": "PASS",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
+  },
+  {
+    "engine": "ecc",
+    "revision": "38799a364b2a015d92c10e720a12de61dff9c781",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Write, read and search nonempty project memory through the deployed plugin",
+    "result": "NOT RUN",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
+  },
+  {
+    "engine": "repomix",
+    "revision": "870abcaba863421fc6f3f2046d0650f7a3d9567d",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Native pack, read and search in fork CI; identical merged tree",
+    "result": "PASS",
+    "url": "https://github.com/lolokeksu09/repomix/actions/runs/46143766684"
+  },
+  {
+    "engine": "repomix",
+    "revision": "870abcaba863421fc6f3f2046d0650f7a3d9567d",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Positive live call through the private plugin",
+    "result": "NOT RUN",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
+  },
+  {
+    "engine": "playwright-mcp",
+    "revision": "cacc96fef02b3b1c80b7faf1855ba19b0d4da4ca",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Real Chromium fixture through fork QA adapter in CI; identical merged tree",
+    "result": "PASS",
+    "url": "https://github.com/lolokeksu09/playwright-mcp/actions/runs/46144878075"
+  },
+  {
+    "engine": "playwright-mcp",
+    "revision": "cacc96fef02b3b1c80b7faf1855ba19b0d4da4ca",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Positive live call through the private plugin",
+    "result": "NOT RUN",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
+  },
+  {
+    "engine": "maestro",
+    "revision": "f351cdad4037cf38f3fb3130b2ee1322e6f3ef2b",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Build, adapter policy and original CLI tool discovery in fork CI; identical merged tree",
+    "result": "PASS",
+    "url": "https://github.com/lolokeksu09/Maestro/actions/runs/46144222209"
+  },
+  {
+    "engine": "maestro",
+    "revision": "f351cdad4037cf38f3fb3130b2ee1322e6f3ef2b",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Original CLI executes a real Android flow through deployed gateway",
+    "result": "NOT RUN",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
+  },
+  {
+    "engine": "toolkit",
+    "revision": "57ce2e0fd0dfcfb06065f0b85c1d46402b14fb1c",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Authorized read-only call on an approved Sentry project",
+    "result": "NOT RUN",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
+  },
+  {
+    "engine": "ecc-agentshield",
+    "revision": "b0891303bdcd6037376a94263d45cfd2ff3dfb98",
+    "at": "2026-11-28T21:58:10Z",
+    "gate": "Pinned original scanner ran in inventory mode; verified execution, findings require triage",
+    "result": "PASS",
+    "url": "https://github.com/lolokeksu09/ECC/actions/runs/46150112772"
+  }
+]
