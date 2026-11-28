@@ -1,6 +1,6 @@
 # Ventry Engineering — Master Architecture
 
-**Версия документа:** 0.7 · 28.11.2026  
+**Версия документа:** 0.8 · 28.11.2026  
 **Статус:** проект целевой архитектуры, не отчёт о завершённой интеграции.  
 **Предназначение:** единая точка входа для дальнейшей работы в ChatGPT Work, Codex и GitHub.  
 **Репозиторий:** `lolokeksu09/ventry-engineering-architecture` (public, documentation-only).
@@ -20,7 +20,7 @@
 | [Status & handoff](docs/STATUS.md) | Точка возобновления разработки |
 | [Decisions](docs/DECISIONS.md) | Архитектурные решения |
 
-## Architecture Command Center (v0.7)
+## Architecture Command Center (v0.8)
 
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Machine-readable registries](registry/README.md)
 - [Orchestration](docs/ORCHESTRATION.md) · [Infrastructure](docs/INFRASTRUCTURE.md) · [Threat model](docs/THREAT-MODEL.md)
@@ -32,6 +32,8 @@ Registry and schemas describe existing repositories and planned candidates; they
 Публичная панель v0.6 добавляет ежедневный снимок GitHub, историю до 14 дней и отдельный раздел инженерной приёмки. Подробнее: [GitHub Sync](docs/GITHUB-SYNC.md). Данные CI и релизов не повышают статус интеграции автоматически.
 
 v0.7 добавляет интерактивный [граф связей](docs/DEPENDENCY-GRAPH.md), вычисляемый из реестров без дублирования данных: движки, возможности, этапы, прямые и транзитивные зависимости этапов.
+
+v0.8 добавляет [Quality & Security Center](docs/QUALITY-CENTER.md): точный HEAD CI, ограниченные проверки публичной сборки, OSV для прямых закреплённых зависимостей и отдельную инженерную приёмку.
 
 ## 1. Цель и границы
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8 — Quality & Security Center
+- Public dashboard HTML boundary check and executable-script hash CSP enforced at generation.
+- Direct pinned Python dependency advisory audit via OSV on Pages; offline checks explicitly NOT RUN.
+- Scoped default-branch CI sample at exact HEAD, filterable statuses and independent acceptance evidence.
+- Security report scope and limits documented; vulnerability observations are visible, not automatic deployment certification.
+
 ## 0.7 — Dependency Graph
 - Directed graph derived from the canonical registries; engine, capability and stage nodes.
 - Interactive incoming/outgoing neighborhood, node search, relationship filters, back navigation and catalog drill-down.
