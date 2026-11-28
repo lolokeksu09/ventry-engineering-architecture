@@ -10,9 +10,10 @@
 .graph-search,.graph-panel{min-width:0}.graph-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.graph-filters>*{min-width:0;width:100%}.graph-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.graph-top button:disabled{opacity:.55;cursor:not-allowed}.graph-panel>select{width:100%;margin-bottom:14px}.graph-canvas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:24px;align-items:center;padding:16px 0}.graph-lane{display:grid;gap:10px;min-width:0}.graph-lane h3{font-size:13px;color:var(--muted);font-weight:550}.graph-node{position:relative;text-align:left;min-width:0;width:100%;padding:12px;background:var(--panel);overflow-wrap:anywhere;display:grid;gap:4px;justify-items:start}.graph-node strong{font-size:14px}.graph-node small{font-size:12px}.graph-node .state{max-width:100%;white-space:normal}.graph-node:hover{border-color:var(--accent)}.graph-node:after,.graph-node:before{position:absolute;top:50%;width:13px;border-top:1px solid var(--accent);content:""}.incoming .graph-node:after{right:-14px}.incoming .graph-node:before{display:none}.outgoing .graph-node:before{left:-14px}.outgoing .graph-node:after{display:none}.graph-node[data-edge=related]:after,.graph-node[data-edge=related]:before,.graph-node[data-edge=stage-component]:after,.graph-node[data-edge=stage-component]:before{border-top-style:dashed;border-color:var(--muted)}.graph-center{display:grid;min-width:0;align-items:center}.graph-root{padding:16px 13px;border:1px solid var(--accent);border-radius:8px;background:var(--raised);overflow-wrap:anywhere}.graph-root h3{margin:6px 0 8px;font-size:17px}.graph-root p{font-size:12px;margin-top:8px}.graph-root:focus{outline:2px solid var(--accent);outline-offset:3px}.graph-none{font-size:13px}.graph-legend{font-size:12px;border-top:1px solid var(--line);padding-top:12px}.graph-impact{margin-top:20px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.graph-impact p{font-size:13px;margin:6px 0}.graph-pills{display:flex;gap:6px;flex-wrap:wrap}.graph-pills button{font-size:13px;overflow-wrap:anywhere;max-width:100%}@media(max-width:980px){.graph-canvas{grid-template-columns:1fr;gap:15px;align-items:stretch}.graph-center{grid-row:2}.graph-lane{grid-template-columns:repeat(2,minmax(0,1fr))}.graph-lane h3,.graph-none{grid-column:1/-1}.graph-node:after,.graph-node:before{display:none!important}.incoming{border-bottom:1px solid var(--accent);padding-bottom:13px}.outgoing{border-top:1px solid var(--accent);padding-top:13px}}@media(max-width:400px){.graph-filters,.graph-lane{grid-template-columns:minmax(0,1fr)}}
 .graph-canvas{position:relative;gap:34px}.graph-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.graph-wire{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.75}.graph-wire.secondary-wire{stroke:var(--muted);stroke-dasharray:4 4}.graph-lane,.graph-center{position:relative;z-index:1}.graph-node:before,.graph-node:after{display:none!important}@media(max-width:980px){.graph-canvas{gap:15px}.graph-wires{display:none}}
 .quality-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;min-width:0}.quality-section>h3{font-size:18px}.quality-section>p{margin:8px 0 12px;font-size:13px}.quality-line,.quality-package{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}.quality-line>div{flex:1;min-width:0}.quality-line h3{font-size:14px}.quality-line p{font-size:13px;margin-top:3px}.quality-package strong{overflow-wrap:anywhere}.quality-package .sub{width:100%;overflow-wrap:anywhere}.quality-section>select{width:100%;margin-bottom:10px}.quality-repo{border-top:1px solid var(--line);padding:12px 0}.quality-repo>p{font-size:13px;margin:6px 0}.quality-note{border-top:1px solid var(--line);padding-top:10px}.quality-section .state{white-space:normal}
+.work-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.work-actions button,.work-action-link{max-width:100%;overflow-wrap:anywhere}.work-action-link{display:inline-flex;align-items:center;min-height:44px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:8px 11px}.work-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}.work-summary>div{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px;min-width:0}.work-summary strong,.work-summary small{display:block;overflow-wrap:anywhere}.work-summary strong{font-size:23px}.work-list{display:grid;gap:10px}.work-task{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}.work-task p{font-size:13px;margin:7px 0}.work-task button{margin-top:7px}.work-note{font-size:13px;margin:10px 0 14px}.work-detail:focus{outline:2px solid var(--accent);outline-offset:3px}.work-links{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;align-items:baseline}.work-links strong{width:100%;font-size:13px}.work-links button{font-size:13px;overflow-wrap:anywhere;max-width:100%}.work-detail label{font-size:13px;color:var(--muted);display:block;margin:10px 0 5px}.work-detail textarea{font:13px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;resize:vertical;width:100%;padding:10px;margin-bottom:12px}.work-detail textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:740px){.work-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><a class="skip" href="#content">Перейти к содержимому</a><main class="shell">
-<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191d" stroke="#424650"/><path d="M7 8h5l4 14 4-14h5l-7 17h-4z" fill="#f1f3f5"/></svg><span>Ventry Engineering <span class="version">v0.8</span></span></div><a href="https://github.com/lolokeksu09/ventry-engineering-architecture">GitHub</a></header>
+<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191d" stroke="#424650"/><path d="M7 8h5l4 14 4-14h5l-7 17h-4z" fill="#f1f3f5"/></svg><span>Ventry Engineering <span class="version">v0.9</span></span></div><a href="https://github.com/lolokeksu09/ventry-engineering-architecture">GitHub</a></header>
 <section class="hero"><h1>Command Center</h1><p>Публичная архитектура, инструменты и план интеграции. Не мониторинг сервера: наличие репозитория не означает работающую интеграцию.</p></section>
 <section class="metrics" id="metrics" aria-label="Сводка реестра"></section>
 <div class="layout"><nav id="tabs" class="nav" aria-label="Разделы"></nav><section id="content" tabindex="-1"><div class="section-head"><h2 id="heading">Архитектура</h2><span class="sub" id="section-note"></span></div>
@@ -41,7 +42,7 @@ const repoStatus={available:"Публичный, доступен",archived:"А�
 const ciStatus={success:"Успешно",failure:"Ошибка",cancelled:"Отменён",skipped:"Пропущен",timed_out:"Тайм-аут",in_progress:"Выполняется",queued:"В очереди",completed:"Завершён",neutral:"Нейтрально",waiting:"Ожидает"};
 const valueOrUnknown=v=>v??"Не проверено";
 const stateText=(o,field)=>o?.[field]==="ok"?"Получено":o?.[field]==="http-404"?"Нет данных / недоступно":"Не проверено";
-function sourceRows(key){return key==="quality"?data.engines:key==="graph"?data.graph.nodes:key==="architecture"||key==="integrations"?integrationRows:data[key]}
+function sourceRows(key){return key==="workflow"?data.workflow.tasks:key==="quality"?data.engines:key==="graph"?data.graph.nodes:key==="architecture"||key==="integrations"?integrationRows:data[key]}
 function formatDate(value){return value?value.replace("T"," ").replace("Z"," UTC"):"Не проверено"}
 function repoDetails(row){
  const o=observationsFor(row), d=make("details",undefined,"github-detail");
@@ -91,7 +92,7 @@ const button=(label,fn,cls)=>{const b=make("button",label,cls);b.type="button";b
 const badge=s=>{const el=make("span",statusName(s),"state");if(["verified","production-ready","verified-available","verified-ownership"].includes(s))el.dataset.tone="good";if(["blocked","rejected","unavailable"].includes(s))el.dataset.tone="amber";return el};
 const linkOk=url=>{try{const u=new URL(url);return u.protocol==="https:"&&u.hostname==="github.com"&&!u.username&&!u.password}catch{return false}};
 const link=(url,label)=>{const a=make("a",label);a.href=url;a.rel="noopener noreferrer";return a};
-const sections={architecture:["Архитектура","Группы и компоненты"],integrations:["Интеграции","GitHub и инженерная приёмка"],graph:["Граф","Связи из реестров"],quality:["Качество","CI, безопасность и приёмка"],engines:["Движки","Каталог и состояние интеграций"],dependencies:["План","Зависимости и критерии приёмки"],capabilities:["Возможности","Предлагаемые владельцы"],skills:["Навыки","Профили маршрутизации"],projects:["Проекты","Публичные репозитории"]};
+const sections={architecture:["Архитектура","Группы и компоненты"],integrations:["Интеграции","GitHub и инженерная приёмка"],graph:["Граф","Связи из реестров"],quality:["Качество","CI, безопасность и приёмка"],workflow:["Задачи","Очередь и GitHub Issues"],engines:["Движки","Каталог и состояние интеграций"],dependencies:["План","Зависимости и критерии приёмки"],capabilities:["Возможности","Предлагаемые владельцы"],skills:["Навыки","Профили маршрутизации"],projects:["Проекты","Публичные репозитории"]};
 
 const graphNodes=new Map(data.graph.nodes.map(n=>[n.id,n]));
 const graphEdges=data.graph.edges;
@@ -250,6 +251,104 @@ function renderQuality(){
  host.append(acceptance)
 }
 
+
+let workflowMode="queue",workflowState="",workflowQuery="",workSelected=null;
+const workflowLabels={ready:"Можно планировать",blocked:"Заблокировано",active:"В работе",complete:"Принято"};
+const workflowTasks=new Map(data.workflow.tasks.map(t=>[t.id,t]));
+function taskName(t){return String(t.id).padStart(2,"0")+" "+(L.stages[t.id]||t.name)}
+function workflowBadge(state){const b=make("span",workflowLabels[state]||state,"state");if(state==="complete")b.dataset.tone="good";if(state==="blocked")b.dataset.tone="amber";return b}
+function issueDraft(t){
+ const title="[Stage "+t.id+"] "+taskName(t);
+ const gate=L.gates[t.id]||t.gate;
+ const body=["## Цель",taskName(t),"","## Состояние плана",workflowLabels[t.state],
+ "","## Предварительные этапы",...(t.blockers.length?t.blockers.map(i=>"- [ ] "+taskName(workflowTasks.get(i))):["- Нет незавершённых зарегистрированных предварительных этапов."]),
+ "","## Компоненты",...(t.engines.length?t.engines.map(e=>"- "+e.name):["- Определить в ответственном репозитории."]),
+ "","## Критерий приёмки","- [ ] "+gate,"","## Порядок работы","- [ ] Подтвердить текущую ревизию, владельца и разрешённый объём.",
+ "- [ ] Выбрать навыки по AGENTS.md и проверить зависимости.",
+ "- [ ] Реализовать в ответственном репозитории, отдельная ветка/PR.",
+ "- [ ] Зафиксировать точный SHA, PASS / FAIL / NOT RUN, окружение и публичную ссылку.",
+ "- [ ] Согласовать оставшиеся риски и передачу работы.","","Это черновик планирования. Он не подтверждает разрешение, запуск или завершение задачи. Не добавлять приватные данные."].join("\n");
+ return {title,body,url:data.workflow.tracker+"/issues/new?"+new URLSearchParams({title,body}).toString()}
+}
+function openWorkTask(id){
+ workSelected=id;workflowMode="queue";workflowState="";workflowQuery="";renderWorkflow();
+ $("work-detail")?.focus({preventScroll:true});$("work-detail")?.scrollIntoView({block:"start"})
+}
+function workTaskCard(t){
+ const el=make("article",undefined,"work-task");el.dataset.task=String(t.id);
+ const top=make("div",undefined,"entry-top");top.append(make("h3",taskName(t)),workflowBadge(t.state));el.append(top,make("p",L.gates[t.id]||t.gate));
+ if(t.blockers.length){const p=make("p","Не завершены: "+t.blockers.length+" этапов","sub");el.append(p)}
+ el.append(button("Рабочий пакет",()=>openWorkTask(t.id)));
+ return el
+}
+function workDetail(t){
+ const el=make("section",undefined,"quality-section work-detail");el.id="work-detail";el.tabIndex=-1;
+ const top=make("div",undefined,"entry-top");top.append(make("h3",taskName(t)),workflowBadge(t.state));el.append(top);
+ el.append(make("p","Критерий: "+(L.gates[t.id]||t.gate)));
+ const blocked=make("div",undefined,"work-links");blocked.append(make("strong","Незавершённые предварительные этапы"));
+ for(const id of t.blockers)blocked.append(button(taskName(workflowTasks.get(id)),()=>openWorkTask(id)));
+ if(!t.blockers.length)blocked.append(make("p","Нет в реестре. Перед исполнением проверь актуальные условия."));
+ el.append(blocked);
+ const component=make("div",undefined,"work-links");component.append(make("strong","Компоненты этапа"));
+ for(const e of t.engines)component.append(button(e.name,()=>openEngine(e.id)));
+ if(!t.engines.length)component.append(make("p","Не назначены в реестре."));
+ el.append(component);
+ const draft=issueDraft(t);
+ const label=make("label","Черновик рабочего пакета");label.htmlFor="work-draft";el.append(label);
+ const area=make("textarea");area.id="work-draft";area.readOnly=true;area.rows=10;area.value=draft.body;el.append(area);
+ const actions=make("div",undefined,"work-actions");
+ actions.append(button("Выделить текст",()=>{area.focus();area.select()}));
+ const a=link(draft.url,"Открыть черновик Issue на GitHub");a.className="work-action-link";a.target="_blank";actions.append(a);
+ actions.append(button("Показать в графе",()=>{select("graph");chooseGraph("stage:"+t.id)}));
+ el.append(actions,make("p","Issue не создаётся автоматически. Проверь существующие задачи и содержимое перед отправкой на GitHub.","sub"));
+ return el
+}
+function renderWorkflow(){
+ const host=$("results");host.replaceChildren();
+ const model=data.workflow;
+ $("count").textContent=model.tasks.length+" рабочих пакетов · планирование, не исполнительная очередь";
+ const modes=make("div",undefined,"work-actions");
+ for(const [value,label] of [["queue","План работ"],["github","GitHub Issues / PR"]]){
+ const b=button(label,()=>{workflowMode=value;workflowQuery="";renderWorkflow()});b.setAttribute("aria-pressed",String(workflowMode===value));modes.append(b)
+ }
+ host.append(modes);
+ const filters=make("div",undefined,"graph-filters");
+ const q=make("input");q.id="work-query";q.type="search";q.placeholder="Поиск";q.setAttribute("aria-label","Поиск задач");q.value=workflowQuery;
+ q.addEventListener("input",()=>{workflowQuery=q.value;renderWorkResults(body)});
+ filters.append(q);
+ const selectState=make("select");selectState.id="work-state";selectState.setAttribute("aria-label","Состояние задачи");
+ const states=workflowMode==="queue"?Object.entries(workflowLabels):[["observed","Получено"],["unknown","Не проверено"]];
+ opts(selectState,"Все состояния",states);selectState.value=states.some(([k])=>k===workflowState)?workflowState:"";workflowState=selectState.value;
+ selectState.addEventListener("change",()=>{workflowState=selectState.value;renderWorkResults(body)});filters.append(selectState);host.append(filters);
+ const body=make("div");body.id="work-results";host.append(body);renderWorkResults(body)
+}
+function renderWorkResults(body){
+ body.replaceChildren();
+ const model=data.workflow,query=workflowQuery.trim().toLowerCase();
+ if(workflowMode==="queue"){
+ const summary=make("div",undefined,"work-summary");
+ for(const [key,label] of Object.entries(workflowLabels)){const cell=make("div");cell.append(make("strong",model.tasks.filter(t=>t.state===key).length),make("small",label));summary.append(cell)}
+ body.append(summary,make("p","Готовность определяется только зарегистрированными зависимостями и статусами этапов. Она не означает разрешение на выполнение.","work-note"));
+ if(workSelected!==null&&workflowTasks.has(workSelected))body.append(workDetail(workflowTasks.get(workSelected)));
+ const rows=model.tasks.filter(t=>(!workflowState||t.state===workflowState)&&(!query||[taskName(t),t.name,t.gate,L.gates[t.id],...t.engines.map(e=>e.name)].join(" ").toLowerCase().includes(query)));
+ const list=make("div",undefined,"work-list");for(const t of rows)list.append(workTaskCard(t));if(!rows.length)list.append(make("p","Нет задач по фильтру."));body.append(list)
+ }else{
+ body.append(make("p",model.collected_at?"Снимок: "+formatDate(model.collected_at):"Снимок GitHub не получен.","work-note"));
+ body.append(make("p","До пяти открытых записей каждого типа на репозиторий. Не полный список, без тел и заголовков; соответствие рабочим пакетам не установлено.","work-note"));
+ const list=make("div",undefined,"work-list");
+ for(const row of model.samples.filter(r=>(!workflowState||r.state===workflowState)&&(!query||[r.name,r.repo,r.kind,...r.items.map(i=>"#"+i.number)].join(" ").toLowerCase().includes(query)))){
+ const el=make("article",undefined,"work-task");el.dataset.repo=row.repo;el.dataset.kind=row.kind;
+ const top=make("div",undefined,"entry-top");top.append(make("h3",row.name+" · "+(row.kind==="issues"?"Issues":"PR")),make("span",row.state==="observed"?"Получено":"Не проверено","state"));el.append(top);
+ const base="https://github.com/"+row.repo;
+ if(row.state==="unknown")el.append(make("p","Данные недоступны; количество неизвестно."));
+ else if(!row.items.length)el.append(make("p","Нет записей в полученной выборке."));
+ for(const item of row.items){const p=make("div",undefined,"sync-run");p.append(link(base+"/"+(row.kind==="issues"?"issues":"pull")+"/"+item.number,"#"+item.number),make("small",formatDate(item.updated_at)));el.append(p)}
+ el.append(link(base+"/"+(row.kind==="issues"?"issues":"pulls"),"Весь список на GitHub"));list.append(el)
+ }
+ if(!list.children.length)list.append(make("p","Нет записей по фильтру."));body.append(list)
+ }
+}
+
 let current="architecture";
 let opened=new Set(['foundation']);
 let expandEngine=null;
@@ -257,7 +356,7 @@ const counts=[["Компоненты",data.engines.length],["Существую�
 for(const [label,value] of counts){const el=make("div",undefined,"metric");el.append(make("strong",value),make("span",label));$("metrics").append(el)}
 for(const [key,[label]] of Object.entries(sections)){const b=button(label,()=>select(key));b.dataset.key=key;b.append(make("small",key==="architecture"?Object.keys(L.groups).length:sourceRows(key).length));$("tabs").append(b)}
 function opts(select,first,entries){select.replaceChildren(new Option(first,""));for(const [value,label] of entries)select.append(new Option(label,value))}
-function select(key,engine=null){current=key;$("filters").hidden=["graph","quality"].includes(key);expandEngine=engine;$("heading").textContent=sections[key][0];$("section-note").textContent=sections[key][1];$("query").value=engine?nameOf(engine):"";for(const b of $("tabs").children)b.setAttribute("aria-pressed",String(b.dataset.key===key));const items=sourceRows(key);opts($("status"),"Все статусы",[...new Set(items.map(stateOf))].filter(Boolean).map(s=>[s,statusName(s)]));opts($("group"),"Все модули",Object.entries(L.groups));$("group").hidden=!["architecture","engines","integrations"].includes(key);render()}
+function select(key,engine=null){current=key;$("filters").hidden=["graph","quality","workflow"].includes(key);expandEngine=engine;$("heading").textContent=sections[key][0];$("section-note").textContent=sections[key][1];$("query").value=engine?nameOf(engine):"";for(const b of $("tabs").children)b.setAttribute("aria-pressed",String(b.dataset.key===key));const items=sourceRows(key);opts($("status"),"Все статусы",[...new Set(items.map(stateOf))].filter(Boolean).map(s=>[s,statusName(s)]));opts($("group"),"Все модули",Object.entries(L.groups));$("group").hidden=!["architecture","engines","integrations"].includes(key);render()}
 function searchText(key,row){return [JSON.stringify(row),titleOf(key,row),roleOf(key,row),statusName(stateOf(row)),groupName(row.group),L.kinds[row.kind],...(row.related||[]).map(nameOf),nameOf(row.primary),...(row.engines||[]).map(nameOf),key==="dependencies"?L.gates[row.id]:""].filter(Boolean).join(" ").toLowerCase()}
 function filtered(key){const source=sourceRows(key);const q=$("query").value.trim().toLowerCase();const s=$("status").value;const g=$("group").hidden?"":$("group").value;return source.filter(row=>(!s||stateOf(row)===s)&&(!g||row.group===g)&&(!q||searchText(key,row).includes(q)))}
 function openEngine(id){select("engines",id);$("heading").scrollIntoView({block:"start"});$("results").querySelector("details[open] summary")?.focus({preventScroll:true})}
@@ -268,7 +367,7 @@ if(key==="capabilities"){const p=make("p","Владелец: ");p.append(button(
 if(key==="projects"){if(row.pilot)el.append(make("p","Предлагаемый пилот"));if(linkOk(row.url))el.append(link(row.url,"Открыть репозиторий"));el.append(repoDetails(row))}return el}
 function tree(items){const root=make("div",undefined,"tree");const node=make("div",undefined,"root-node");node.append(make("h3","Ventry Engineering"),make("p","Защищённый MCP-шлюз · память · изолированные движки · проверяемая доставка"));root.append(node);const controls=make("div",undefined,"branch-controls");controls.append(button("Развернуть всё",()=>{opened=new Set(Object.keys(L.groups));render()}),button("Свернуть всё",()=>{opened.clear();render()}));root.append(controls);const branches=make("div",undefined,"branches");for(const [id,label] of Object.entries(L.groups)){const rows=items.filter(x=>x.group===id);if(!rows.length)continue;const d=make("details",undefined,"branch");d.dataset.group=id;d.open=opened.has(id)||Boolean($("query").value.trim());d.append(make("summary",label+" ("+rows.length+")"));for(const row of rows){const leaf=make("div",undefined,"leaf");leaf.append(button(row.name,()=>openEngine(row.id)),badge(row.status));d.append(leaf)}d.addEventListener("toggle",()=>{if(d.open)opened.add(id);else opened.delete(id)});branches.append(d)}root.append(branches);return root}
 function roadmap(items){const wrap=make("div",undefined,"roadmap");for(const s of items){const el=make("article",undefined,"stage");el.id="stage-"+s.id;el.tabIndex=-1;el.append(make("div",String(s.id).padStart(2,"0"),"stage-id"));const body=make("div");const top=make("div",undefined,"entry-top");top.append(make("h3",stageName(s)),badge(s.status));body.append(top,make("p",L.gates[s.id]||s.gate));const deps=make("div",undefined,"deps");deps.append(make("small",s.depends_on.length?"После этапов:":"Без предварительных этапов"));for(const id of s.depends_on){const target=stageById.get(id);deps.append(button(String(id).padStart(2,"0")+" "+stageName(target),()=>{let targetEl=$("stage-"+id);if(!targetEl){$("query").value="";$("status").value="";render();targetEl=$("stage-"+id)}targetEl?.focus();targetEl?.scrollIntoView({block:"start"})},"dep"))}body.append(deps);if(s.engines.length){const links=make("div",undefined,"engine-links");for(const id of s.engines)links.append(button(nameOf(id),()=>openEngine(id)));body.append(links)}el.append(body);wrap.append(el)}return wrap}
-function render(){if(current==="quality"){graphObserver?.disconnect();renderQuality();return}if(current==="graph"){renderGraph();return}graphObserver?.disconnect();const items=filtered(current);const total=sourceRows(current).length;$("count").textContent=items.length+" из "+total;$("results").replaceChildren();if(current==="integrations")$("results").append(syncOverview());if(!items.length){const box=make("div",undefined,"empty");box.append(make("h3","Ничего не найдено"),make("p","Измените запрос или сбросьте фильтры."));$("results").append(box);return}if(current==="architecture")$("results").append(tree(items));else if(current==="dependencies")$("results").append(roadmap(items));else if(current==="integrations"){const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(integrationDetail(row));$("results").append(wrap)}else{const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(card(current,row));$("results").append(wrap)}}
+function render(){if(current==="workflow"){graphObserver?.disconnect();renderWorkflow();return}if(current==="quality"){graphObserver?.disconnect();renderQuality();return}if(current==="graph"){renderGraph();return}graphObserver?.disconnect();const items=filtered(current);const total=sourceRows(current).length;$("count").textContent=items.length+" из "+total;$("results").replaceChildren();if(current==="integrations")$("results").append(syncOverview());if(!items.length){const box=make("div",undefined,"empty");box.append(make("h3","Ничего не найдено"),make("p","Измените запрос или сбросьте фильтры."));$("results").append(box);return}if(current==="architecture")$("results").append(tree(items));else if(current==="dependencies")$("results").append(roadmap(items));else if(current==="integrations"){const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(integrationDetail(row));$("results").append(wrap)}else{const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(card(current,row));$("results").append(wrap)}}
 for(const id of ["query","group","status"])$(id).addEventListener(id==="query"?"input":"change",()=>{expandEngine=null;render()});
 $("reset").addEventListener("click",()=>select(current));
 select(current);
