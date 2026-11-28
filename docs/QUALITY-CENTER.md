@@ -1,0 +1,8 @@
+# Quality & Security Center
+
+The public dashboard distinguishes three evidence classes:
+1. Static checks of this dashboard: HTML resource/handler allowlist, one executable inline script with SHA-256 CSP, no connections, forms, plugins or external scripts; direct dependency pin syntax. These checks are deliberately limited, not a full secret scan, SAST or browser security certification.
+2. OSV querybatch against direct pinned PyPI dependencies in requirements-dev.txt and requirements-ui.txt. [API contract](https://google.github.io/osv.dev/post-v1-querybatch/). Only public package names and versions are sent, with no token. Incomplete/denied/timeout responses are NOT RUN, matching advisory IDs are FAIL, a complete no-match response is PASS within this scope. No dependency is automatically upgraded; findings are informational for this read-only planning site and require review. Transitive packages, actions, OS/browser dependencies and third-party engines are out of scope.
+3. Public CI on exact default-branch HEAD: up to five sampled branch runs from the GitHub snapshot. Explicit failure is FAIL; all observed matching runs successful is PASS; missing, stale, pending or inconclusive evidence is NOT RUN. This is not a required-check completeness claim. Separate acceptance records never auto-promote integrations.
+
+CSP is delivered as an HTML meta policy; it blocks network connections and unapproved executable scripts but cannot implement every HTTP-header-only directive. Inline styles remain permitted for the self-contained layout. No production service or private repository is scanned. Unit and browser tests cover negative HTML inputs, hash mutation, malformed advisory results and representative CI/evidence UI.

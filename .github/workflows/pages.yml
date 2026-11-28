@@ -30,7 +30,9 @@ jobs:
         run: python -m scripts.github_sync --out dist/github-snapshot.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: python -m scripts.generate_dashboard --snapshot dist/github-snapshot.json
+      - name: Check public HTML and query direct dependency advisories
+        run: python -m scripts.quality --live --out dist/quality-report.json
+      - run: python -m scripts.generate_dashboard --snapshot dist/github-snapshot.json --quality dist/quality-report.json
       - run: python -m pip install -r requirements-ui.txt
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_dashboard.py

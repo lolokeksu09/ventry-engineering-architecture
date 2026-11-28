@@ -106,6 +106,17 @@ def main():
             page.get_by_role("button",name="Сбросить граф").click()
             page.screenshot(path=str(screenshots / f"graph-{width}.png"))
             print(f"PASS Chromium {width}: graph navigation, edge filtering, search, prerequisites, catalog and empty state")
+            page.locator('nav button[data-key="quality"]').click()
+            expect(page.locator("#heading")).to_have_text("Качество")
+            expect(page.get_by_role("heading",name="Безопасность этой панели")).to_be_visible()
+            expect(page.get_by_role("heading",name="CI собственных репозиториев")).to_be_visible()
+            expect(page.get_by_role("heading",name="Инженерная приёмка")).to_be_visible()
+            page.get_by_role("combobox",name="Фильтр CI").select_option("NOT RUN")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "quality horizontal overflow"
+            page.get_by_role("button",name="Открыть центр интеграций").click()
+            expect(page.locator("#heading")).to_have_text("Интеграции")
+            page.locator('nav button[data-key="quality"]').click()
+            page.screenshot(path=str(screenshots / f"quality-{width}.png"))
             page.locator('nav button[data-key="architecture"]').click()
             page.screenshot(path=str(screenshots / f"architecture-{width}.png"))
             assert not errors, errors
@@ -125,7 +136,10 @@ def main():
         evidence=[{"engine":"ecc","revision":revision,"at":at,"gate":"Fixture gate","result":"PASS","url":"https://github.com/lolokeksu09/ecc/actions/runs/42"}]
         with tempfile.TemporaryDirectory() as tmp:
             fixture=Path(tmp)/"index.html"
-            fixture.write_text(render(data,snapshot,evidence),encoding="utf-8")
+            quality={"version":1,"checked_at":at,"revision":revision,
+                     "checks":[{"id":"html-boundary","status":"PASS","scope":"Fixture"}],
+                     "dependency_audit":{"status":"FAIL","packages":[{"name":"example","version":"1.0","state":"FAIL","advisories":["GHSA-fixture"]}]}}
+            fixture.write_text(render(data,snapshot,evidence,quality),encoding="utf-8")
             page=browser.new_page(viewport={"width":360,"height":800})
             errors=[]
             page.on("pageerror",lambda exc:errors.append(str(exc)))
@@ -148,7 +162,15 @@ def main():
             expect(card).to_contain_text("Репозиторий существует")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "populated integration overflow"
             assert not errors,errors
-            print("PASS Chromium populated GitHub snapshot and acceptance evidence fixture")
+            page.locator('nav button[data-key="quality"]').click()
+            page.get_by_role("combobox",name="Фильтр CI").select_option("PASS")
+            expect(page.locator(".quality-repo")).to_have_count(1)
+            expect(page.locator(".quality-repo[data-repo='lolokeksu09/ecc']")).to_contain_text("PASS")
+            expect(page.get_by_text("GHSA-fixture",exact=True)).to_be_visible()
+            expect(page.get_by_text("ECC · Fixture gate",exact=True)).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert not errors, errors
+            print("PASS Chromium populated GitHub snapshot, acceptance evidence and quality fixture")
             page.close()
         browser.close()
 
