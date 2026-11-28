@@ -117,6 +117,27 @@ def main():
             expect(page.locator("#heading")).to_have_text("Интеграции")
             page.locator('nav button[data-key="quality"]').click()
             page.screenshot(path=str(screenshots / f"quality-{width}.png"))
+            page.locator('nav button[data-key="workflow"]').click()
+            expect(page.locator("#heading")).to_have_text("Задачи")
+            expect(page.locator(".work-task")).to_have_count(len(data["dependencies"]))
+            expect(page.locator('.work-task[data-task="0"]')).to_contain_text("Можно планировать")
+            expect(page.locator('.work-task[data-task="8"]')).to_contain_text("Заблокировано")
+            page.get_by_role("combobox",name="Состояние задачи").select_option("ready")
+            expect(page.locator(".work-task")).to_have_count(1)
+            page.locator('.work-task[data-task="0"]').get_by_role("button",name="Рабочий пакет").click()
+            assert "Критерий приёмки" in page.locator("#work-draft").input_value()
+            draft=page.get_by_role("link",name="Открыть черновик Issue на GitHub")
+            assert draft.get_attribute("href").startswith("https://github.com/lolokeksu09/ventry-engineering-architecture/issues/new?")
+            page.get_by_role("button",name="Выделить текст").click()
+            assert page.locator("#work-draft").evaluate("e => e.selectionEnd === e.value.length")
+            page.get_by_role("button",name="GitHub Issues / PR").click()
+            expect(page.locator(".work-task").first).to_be_visible()
+            page.get_by_role("searchbox",name="Поиск задач").fill("__missing_work_fixture__")
+            expect(page.get_by_text("Нет записей по фильтру.")).to_be_visible()
+            page.get_by_role("searchbox",name="Поиск задач").fill("")
+            page.get_by_role("button",name="План работ").click()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "workflow horizontal overflow"
+            page.screenshot(path=str(screenshots / f"workflow-{width}.png"))
             page.locator('nav button[data-key="architecture"]').click()
             page.screenshot(path=str(screenshots / f"architecture-{width}.png"))
             assert not errors, errors
@@ -169,6 +190,13 @@ def main():
             expect(page.get_by_text("GHSA-fixture",exact=True)).to_be_visible()
             expect(page.get_by_text("ECC · Fixture gate",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert not errors, errors
+            page.locator('nav button[data-key="workflow"]').click()
+            page.get_by_role("button",name="GitHub Issues / PR").click()
+            page.get_by_role("combobox",name="Состояние задачи").select_option("observed")
+            expect(page.locator(".work-task")).to_have_count(2)
+            expect(page.locator(".work-task[data-kind='issues']").get_by_role("link",name="#5",exact=True)).to_have_attribute("href","https://github.com/lolokeksu09/ecc/issues/5")
+            expect(page.locator(".work-task[data-kind='prs']").get_by_role("link",name="#8",exact=True)).to_have_attribute("href","https://github.com/lolokeksu09/ecc/pull/8")
             assert not errors, errors
             page.evaluate("""() => {
                 window.__blockedTest = 0;

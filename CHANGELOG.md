@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9 — Engineering Workflow Center
+- Derived stage planning queue with explicit statuses and transitive blockers.
+- Work packages with acceptance criteria, component and graph navigation, prefilled central GitHub Issue drafts.
+- Scoped public issue/PR samples and unknown states; no automatic mutations, issue assignment or task execution.
+- Unit and Chromium regression coverage; existing integration evidence remains unchanged.
+
 ## 0.8 — Quality & Security Center
 - Public dashboard HTML boundary check and executable-script hash CSP enforced at generation.
 - Direct pinned Python dependency advisory audit via OSV on Pages; offline checks explicitly NOT RUN.

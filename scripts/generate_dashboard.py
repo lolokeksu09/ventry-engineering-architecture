@@ -6,9 +6,11 @@ from scripts.validate_registry import ROOT, load, invariants, check_docs
 from scripts.integration_evidence import load_evidence
 from scripts.dependency_graph import build_graph
 from scripts.quality import seal_page, verify_page
+from scripts.workflow_center import build_workflow
 
 def render(data, snapshot=None, evidence=None, quality=None):
-    view = {**data, 'github_sync': snapshot, 'integration_evidence': evidence or [], 'graph': build_graph(data), 'quality': quality}
+    graph = build_graph(data)
+    view = {**data, 'github_sync': snapshot, 'integration_evidence': evidence or [], 'graph': graph, 'quality': quality, 'workflow': build_workflow(data, graph, snapshot)}
     payload = json.dumps(view, ensure_ascii=False).replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     template = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
     if template.count("__REGISTRY_DATA__") != 1:

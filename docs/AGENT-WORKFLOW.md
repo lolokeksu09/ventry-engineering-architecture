@@ -25,3 +25,5 @@ For large tasks, create a dependency-aware backlog with an owner and an exit gat
 When using persistent memory, store verified reusable decisions with provenance and scope, not secrets, raw customer data or unverified assistant claims. A later agent must recheck facts that depend on a changed revision or environment.
 
 Use [QUALITY-GATES.md](QUALITY-GATES.md) for completion criteria, [STATUS.md](STATUS.md) to resume, and the README roadmap for stage order.
+
+The [Workflow Center](WORKFLOW-CENTER.md) generates a planning queue and GitHub issue drafts from the stage registry. The draft is not authorization or execution. Review duplicates and current target state before creating an issue or changing task status.
