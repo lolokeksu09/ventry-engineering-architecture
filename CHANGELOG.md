@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5 — Command Center
+- Responsive AMOLED catalog and architecture tree with group/status/search filtering.
+- Engine evidence details, localized labels, linked stage prerequisites and component navigation.
+- Real Chromium smoke tests at mobile and desktop viewports; automatic Pages publication after its validation and browser gates pass.
+- Registry contents and integration evidence remain unchanged.
+
 ## 0.4 — Architecture Control Center
 - Five machine-readable registries and corresponding JSON schemas.
 - Cross-registry checks, tests, static dashboard generation and CI definitions.

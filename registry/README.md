@@ -11,4 +11,4 @@ python -m unittest discover -s tests -v
 python -m scripts.generate_dashboard
 ```
 
-Open generated dist/index.html locally. CI uploads the same output as an artifact. To publish Pages, enable GitHub Actions as the Pages source in repository Settings, then run Publish architecture dashboard on main. It has no production endpoints, secrets or mutation capabilities. Upstream availability runs weekly and on demand; it reports metadata only.
+Open generated dist/index.html locally. For browser QA, install requirements-ui.txt, run `python -m playwright install chromium` and `python tests/browser_dashboard.py` after generation. CI uploads the same output as an artifact. To publish Pages, enable GitHub Actions as the Pages source in repository Settings, then run Publish architecture dashboard on main (also triggered automatically by main pushes). The deployment workflow validates and runs browser tests against the exact triggering revision before publishing. It has no production endpoints, secrets or mutation capabilities. Upstream availability runs weekly and on demand; it reports metadata only.
