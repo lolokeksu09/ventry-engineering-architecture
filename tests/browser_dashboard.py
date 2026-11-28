@@ -78,6 +78,9 @@ def main():
             expect(page.locator("#graph-focus h3")).to_have_text("01 Фундамент")
             expect(page.locator(".incoming [data-node='stage:0']")).to_be_visible()
             expect(page.locator(".outgoing [data-node='stage:3']")).to_be_visible()
+            if width > 980:
+                expect(page.locator(".graph-wire").first).to_be_attached()
+                expect(page.locator(".graph-wire")).to_have_count(page.locator(".graph-node").count())
             page.locator(".outgoing [data-node='stage:3']").click()
             expect(page.locator("#graph-focus h3")).to_have_text("03 Дизайн и QA")
             page.get_by_role("button",name="Назад по графу").click()
