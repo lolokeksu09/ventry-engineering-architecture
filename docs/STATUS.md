@@ -1,20 +1,29 @@
 # Current handoff
 
-**Baseline:** 28 November 2026. This is a planning checkpoint, not a live operational dashboard.
+**Checkpoint:** 29 November 2026 (Europe/Moscow). The [registry](../registry/README.md) holds exact engine revisions, dependencies and individual evidence records. The [Foundation work package](https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8) tracks the remaining acceptance gates.
 
-## Confirmed inventory
-The five public repositories ECC, repomix, playwright-mcp, Maestro and toolkit were confirmed to exist under the project owner's GitHub account during the architecture publication. See README section 2. Their current runtime state, installed versions, exact permissions, CI and operational readiness must be rechecked. The architecture repository contains documentation, not executable integrations.
+## Stage 0 — inventory verified
 
-## Next action: Stage 0 — inventory
-- [ ] Inspect current default-branch SHA, active PRs, CI and repository instructions of all five repositories.
-- [ ] Compare actual gateway routing, exposed tools, credentials/scopes (without exposing secret values), and positive/negative evidence.
-- [ ] Identify available execution environment, Android emulator/device capability, resource budgets and existing skill overlap.
-- [ ] Record sanitized as-is inventory and blockers; map to README stages 1–8.
-- [ ] Select the first bounded integration work package based on dependencies and authorization.
+The current default revisions of ECC, Repomix, Playwright MCP, Maestro and Toolkit were checked. The installed owner-private plugin exposes ECC Memory Doctor. The Selectel pilot has two CPU cores, about 1.2 GiB available RAM at the last measurement, and no KVM. Keep browser and Android workloads on dedicated QA runners.
 
-Do not deploy the proposed catalog as a single batch. Do not assume the previous chat's reported tests are current. Stage 1 foundation, Stage 2 Code Intelligence, Stage 3 Design QA, Stage 4 Android Lab, Stage 5 Security & AI Quality, Stage 6 Execution, Stage 7 Unified Pilot and Stage 8 Expansion remain subject to inventory and verified acceptance gates.
+## Stage 1 — foundation blocked
+
+| Component | Verified checkpoint | Open gate |
+|---|---|---|
+| ECC gateway | [ECC #3](https://github.com/lolokeksu09/ECC/pull/3) merged at [19c2add](https://github.com/lolokeksu09/ECC/commit/19c2addb3f788bf6a800f25dad27c6d880e2ae19). The installed private plugin returned `ecc.memory.doctor.v1` with `ok: true` for `project` in ordinary ChatGPT Plus. Anonymous ingress denied. | Stable HTTPS and recovery. Exercise authenticated write, search and read on an isolated nonempty test vault. |
+| Operator status, private console and diagnostics | [ECC #5](https://github.com/lolokeksu09/ECC/pull/5) landed in [ECC #4](https://github.com/lolokeksu09/ECC/pull/4). All 16 local tests passed at `a045ff53e16095da7a9ba8605d387aefa20f6214`. The real ECC diagnostics passed 9/9 through loopback HTTPS with a disposable certificate and test issuer. The private panel returned 401 without credentials and rendered an authenticated status response with secrets omitted. | Full main-target CI for #4. Private deployment and HTTPS operator-token acceptance with a separate `ventry:status` scope. |
+| Repomix | Real fork CI package, read and search at a pinned public fixture. | Deploy the adapter under a repository allowlist and call it from the installed plugin. |
+| Playwright | Original Chromium ran the isolated fork fixture in CI. | Attach a dedicated QA worker and accept a write-free or synthetic UI fixture through the installed plugin. |
+| Maestro | Fork CI built the original CLI, checked the adapter policy and discovered native stdio tools. | Execute the original engine on a dedicated Android emulator through the deployed gateway. |
+| AgentShield | [ECC #2](https://github.com/lolokeksu09/ECC/pull/2) runs original 1.6.0 in CI inventory mode. | Triage findings before blocking promotion. |
+| Sentry | The Toolkit transport and project-scoped credentials were reviewed in source. | Verify a read-only call on an approved project with a restricted credential. |
+
+## CI/CD baseline and pilot
+
+[Exact-head ECC baseline](https://github.com/lolokeksu09/ECC/actions/runs/46152573126) measured 1,438 s for Coverage, including 1,288 s for JS coverage and 68 s for Python coverage. Windows full tests took 1,104 s. [Stacked gateway job](https://github.com/lolokeksu09/ECC/actions/runs/46177284254/job/141078741374) measured 3 s for both npm installs combined. Prioritize the critical path over adding a dependency cache to the short gateway job.
+
+[ECC CI pilot](https://github.com/lolokeksu09/ECC/pull/6) reuses the two-worker pool with a serial tail for shared-checkout and timing-sensitive tests. The candidate preserves the Coverage job, test file inventory, thresholds, Python coverage and artifact. Comparable candidate duration and coverage remain NOT RUN here until the candidate run completes and its execution ledger is reviewed. The scheduling change introduces no dependency cache.
 
 ## Resume protocol
-Read AGENTS.md, README and the relevant contract/gates. Continue from the latest verified issue or PR rather than restarting or rewriting the architecture. For every checkpoint add date, completed work, exact revision/evidence, open blocker, next action and required authorization. Keep private deployment details outside this public file.
 
-The first pilot candidate remains MONOLITH. See the acceptance criteria in README; no launcher implementation is performed in this repository.
+Finish the Foundation gates before moving to Code Intelligence, Design QA or Android Lab. The first unified pilot remains [MONOLITH](PILOT-MONOLITH.md). Record the exact source revision, execution environment, result, unresolved blocker and next action. Public evidence excludes private routing, credentials and logs.

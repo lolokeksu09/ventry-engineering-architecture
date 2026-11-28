@@ -138,7 +138,7 @@ VENTRY ENGINEERING
 │   ├── Reviewdog, Renovate, Dependency Analysis [P]
 │   └── cargo-mutants, cargo-fuzz [P]
 ├── 09 Security
-│   ├── ECC AgentShield (candidate component), OPA [P]
+│   ├── ECC AgentShield (CI inventory), OPA [P]
 │   └── Semgrep, Gitleaks, Trivy, OSV-Scanner [P]
 ├── 10 Observability & AI Quality
 │   ├── Sentry Toolkit [E]
@@ -253,7 +253,7 @@ VENTRY ENGINEERING
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | MCP contract QA | Dev/CI; не выставлять публично |
 | [Dagger](https://github.com/dagger/dagger) | Воспроизводимые сборки | Опциональный CI после оценки существующих workflows |
 
-ECC AgentShield — кандидат на уровне ECC-компонента; точный upstream и доступность проверить внутри ECC. Не считать его интегрированным автоматически.
+ECC AgentShield 1.6.0 подключён к CI ECC в режиме инвентаризации. Закреплённая ревизия и результаты исполнения указаны в реестре. Проверка срабатываний предшествует включению блокирующей политики.
 
 ## 5. Разделение ответственности и инфраструктура
 

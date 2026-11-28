@@ -10,6 +10,8 @@ class WorkflowTests(unittest.TestCase):
     def build(self,snapshot=None):
         return build_workflow(self.data,build_graph(self.data),snapshot)
     def test_queue_and_transitive_blockers(self):
+        for stage in self.data["dependencies"]:
+            stage["status"] = "planned"
         rows=self.build()["tasks"]
         self.assertEqual(len(rows),len(self.data["dependencies"]))
         self.assertEqual(rows[0]["state"],"ready")

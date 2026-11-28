@@ -11,7 +11,7 @@
       "toolkit"
     ],
     "gate": "Verified current inventory and blockers",
-    "status": "planned"
+    "status": "verified"
   },
   {
     "id": 1,
@@ -21,11 +21,13 @@
     ],
     "engines": [
       "ecc",
+      "repomix",
+      "playwright-mcp",
       "maestro",
       "toolkit"
     ],
-    "gate": "HTTPS, auth positive/negative, emulator and Sentry E2E",
-    "status": "planned"
+    "gate": "Stable HTTPS and owner authorization; real ECC, Repomix, Playwright, Maestro and Sentry plugin acceptance",
+    "status": "blocked"
   },
   {
     "id": 2,

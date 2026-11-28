@@ -3,61 +3,61 @@
     "name": "ECC",
     "url": "https://github.com/lolokeksu09/ECC",
     "role": "Инженерное ядро, память, MCP-шлюз",
-    "notes": "Существует; проверить текущую реализацию и контракты",
+    "notes": "Живая диагностика области project подтверждена. Запись и чтение непустого хранилища через плагин ждут отдельной приёмки.",
     "id": "ecc",
     "group": "foundation",
     "kind": "owned-repository",
-    "status": "existing",
-    "revision": null,
-    "evidence": "Repository existence confirmed 2026-11-28; runtime not reverified"
+    "status": "integrated",
+    "revision": "38799a364b2a015d92c10e720a12de61dff9c781",
+    "evidence": "Оригинальный ECC Memory Doctor отвечает через приватный плагин на Selectel, включая обычный ChatGPT Plus."
   },
   {
     "name": "repomix",
     "url": "https://github.com/lolokeksu09/repomix",
     "role": "Упаковка и чтение репозиториев",
-    "notes": "Существует; повторить контрактный тест",
+    "notes": "Развёртывание и живой вызов через приватный плагин ожидаются.",
     "id": "repomix",
     "group": "foundation",
     "kind": "owned-repository",
-    "status": "existing",
-    "revision": null,
-    "evidence": "Repository existence confirmed 2026-11-28; runtime not reverified"
+    "status": "integrated",
+    "revision": "870abcaba863421fc6f3f2046d0650f7a3d9567d",
+    "evidence": "PR CI подтвердил настоящую упаковку, чтение и поиск. Дерево проверенного PR совпадает с main."
   },
   {
     "name": "playwright-mcp",
     "url": "https://github.com/lolokeksu09/playwright-mcp",
     "role": "Управление браузером",
-    "notes": "Существует; проверить ограничение адресов и рабочий браузер",
+    "notes": "Живой вызов через приватный плагин и выделенный runner ожидаются.",
     "id": "playwright-mcp",
     "group": "foundation",
     "kind": "owned-repository",
-    "status": "existing",
-    "revision": null,
-    "evidence": "Repository existence confirmed 2026-11-28; runtime not reverified"
+    "status": "integrated",
+    "revision": "cacc96fef02b3b1c80b7faf1855ba19b0d4da4ca",
+    "evidence": "CI подтвердил изолированный браузерный сценарий. Дерево проверенного PR совпадает с main."
   },
   {
     "name": "Maestro",
     "url": "https://github.com/lolokeksu09/Maestro",
     "role": "Android QA",
-    "notes": "Существует; подтвердить реальный emulator E2E",
+    "notes": "Реальный Android flow через шлюз ожидает эмулятор и приёмку.",
     "id": "maestro",
     "group": "foundation",
     "kind": "owned-repository",
-    "status": "existing",
-    "revision": null,
-    "evidence": "Repository existence confirmed 2026-11-28; runtime not reverified"
+    "status": "integrated",
+    "revision": "f351cdad4037cf38f3fb3130b2ee1322e6f3ef2b",
+    "evidence": "CI подтвердил политику адаптера, сборку оригинального CLI и discovery через stdio. Дерево проверенного PR совпадает с main."
   },
   {
     "name": "toolkit",
     "url": "https://github.com/lolokeksu09/toolkit",
     "role": "Sentry Toolkit",
-    "notes": "Существует; подтвердить авторизованный read-only E2E",
+    "notes": "Живой read-only вызов требует разрешённого тестового проекта и ограниченного токена.",
     "id": "toolkit",
     "group": "foundation",
     "kind": "owned-repository",
-    "status": "existing",
-    "revision": null,
-    "evidence": "Repository existence confirmed 2026-11-28; runtime not reverified"
+    "status": "evaluated",
+    "revision": "57ce2e0fd0dfcfb06065f0b85c1d46402b14fb1c",
+    "evidence": "Проверен исходный контракт по адресу организации и проекта с отдельным Sentry-Bearer."
   },
   {
     "name": "Serena",
@@ -903,12 +903,12 @@
     "id": "ecc-agentshield",
     "name": "ECC AgentShield",
     "url": null,
-    "role": "Candidate security component within ECC; upstream and availability unverified",
-    "notes": "Evaluate actual component before integration",
+    "role": "Инвентаризация рисков конфигурации в CI ECC",
+    "notes": "Инвентаризация в CI, разбор срабатываний перед блокирующим режимом.",
     "group": "quality-security",
     "kind": "component",
-    "status": "proposed",
-    "revision": null,
-    "evidence": null
+    "status": "integrated",
+    "revision": "b0891303bdcd6037376a94263d45cfd2ff3dfb98",
+    "evidence": "Оригинальный Action 1.6.0 закреплён в ECC #2. CI подтвердил инвентаризацию срабатываний."
   }
 ]
