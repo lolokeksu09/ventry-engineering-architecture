@@ -7,9 +7,11 @@
 @media(max-width:740px){.shell{padding:0 16px 34px}.top{padding:14px 0}.hero{padding:23px 0 17px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}.metric{padding:13px}.metric:nth-child(even){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.layout{display:block}.nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:23px}.nav button{padding:8px 6px;font-size:13px;justify-content:center;text-align:center;min-width:0;overflow-wrap:anywhere}.nav small{display:none}.nav button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent)}.cards{grid-template-columns:minmax(0,1fr)}.filters{gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}.filters button{grid-column:1/-1}.section-head{flex-wrap:wrap}.branches{margin-left:8px;padding-left:12px}.branch:before{left:-13px;width:12px}.stage{gap:9px;grid-template-columns:36px minmax(0,1fr)}.stage-id{width:34px;height:36px}.entry{padding:13px}.top a{font-size:12px}.brand{gap:8px}.brand span{overflow-wrap:anywhere}}
 @media(max-width:350px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr}.filters>*{grid-column:1/-1}.top{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .sync-overview{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:13px}.sync-overview p{margin:6px 0}.sync-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.sync-summary>div{border-left:1px solid var(--line);padding-left:9px;min-width:0}.sync-summary strong,.sync-summary small{display:block;overflow-wrap:anywhere}.sync-summary strong{font-size:23px;font-variant-numeric:tabular-nums}.compact-links{display:flex;flex-wrap:wrap;gap:6px 12px}.sync-runs{display:grid;gap:5px}.sync-run{border-top:1px solid var(--line);padding:7px 0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;overflow-wrap:anywhere}.sync-run small{width:100%}.entry .github-detail a{min-height:44px}.integration-card details h3{margin-top:12px;font-size:14px}.integration-card details p{font-size:13px}
+.graph-search,.graph-panel{min-width:0}.graph-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.graph-filters>*{min-width:0;width:100%}.graph-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.graph-top button:disabled{opacity:.55;cursor:not-allowed}.graph-panel>select{width:100%;margin-bottom:14px}.graph-canvas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:24px;align-items:center;padding:16px 0}.graph-lane{display:grid;gap:10px;min-width:0}.graph-lane h3{font-size:13px;color:var(--muted);font-weight:550}.graph-node{position:relative;text-align:left;min-width:0;width:100%;padding:12px;background:var(--panel);overflow-wrap:anywhere;display:grid;gap:4px;justify-items:start}.graph-node strong{font-size:14px}.graph-node small{font-size:12px}.graph-node .state{max-width:100%;white-space:normal}.graph-node:hover{border-color:var(--accent)}.graph-node:after,.graph-node:before{position:absolute;top:50%;width:13px;border-top:1px solid var(--accent);content:""}.incoming .graph-node:after{right:-14px}.incoming .graph-node:before{display:none}.outgoing .graph-node:before{left:-14px}.outgoing .graph-node:after{display:none}.graph-node[data-edge=related]:after,.graph-node[data-edge=related]:before,.graph-node[data-edge=stage-component]:after,.graph-node[data-edge=stage-component]:before{border-top-style:dashed;border-color:var(--muted)}.graph-center{display:grid;min-width:0;align-items:center}.graph-root{padding:16px 13px;border:1px solid var(--accent);border-radius:8px;background:var(--raised);overflow-wrap:anywhere}.graph-root h3{margin:6px 0 8px;font-size:17px}.graph-root p{font-size:12px;margin-top:8px}.graph-root:focus{outline:2px solid var(--accent);outline-offset:3px}.graph-none{font-size:13px}.graph-legend{font-size:12px;border-top:1px solid var(--line);padding-top:12px}.graph-impact{margin-top:20px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.graph-impact p{font-size:13px;margin:6px 0}.graph-pills{display:flex;gap:6px;flex-wrap:wrap}.graph-pills button{font-size:13px;overflow-wrap:anywhere;max-width:100%}@media(max-width:980px){.graph-canvas{grid-template-columns:1fr;gap:15px;align-items:stretch}.graph-center{grid-row:2}.graph-lane{grid-template-columns:repeat(2,minmax(0,1fr))}.graph-lane h3,.graph-none{grid-column:1/-1}.graph-node:after,.graph-node:before{display:none!important}.incoming{border-bottom:1px solid var(--accent);padding-bottom:13px}.outgoing{border-top:1px solid var(--accent);padding-top:13px}}@media(max-width:400px){.graph-filters,.graph-lane{grid-template-columns:minmax(0,1fr)}}
+.graph-canvas{position:relative;gap:34px}.graph-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.graph-wire{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.75}.graph-wire.secondary-wire{stroke:var(--muted);stroke-dasharray:4 4}.graph-lane,.graph-center{position:relative;z-index:1}.graph-node:before,.graph-node:after{display:none!important}@media(max-width:980px){.graph-canvas{gap:15px}.graph-wires{display:none}}
 </style></head>
 <body><a class="skip" href="#content">Перейти к содержимому</a><main class="shell">
-<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191d" stroke="#424650"/><path d="M7 8h5l4 14 4-14h5l-7 17h-4z" fill="#f1f3f5"/></svg><span>Ventry Engineering <span class="version">v0.6</span></span></div><a href="https://github.com/lolokeksu09/ventry-engineering-architecture">GitHub</a></header>
+<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191d" stroke="#424650"/><path d="M7 8h5l4 14 4-14h5l-7 17h-4z" fill="#f1f3f5"/></svg><span>Ventry Engineering <span class="version">v0.7</span></span></div><a href="https://github.com/lolokeksu09/ventry-engineering-architecture">GitHub</a></header>
 <section class="hero"><h1>Command Center</h1><p>Публичная архитектура, инструменты и план интеграции. Не мониторинг сервера: наличие репозитория не означает работающую интеграцию.</p></section>
 <section class="metrics" id="metrics" aria-label="Сводка реестра"></section>
 <div class="layout"><nav id="tabs" class="nav" aria-label="Разделы"></nav><section id="content" tabindex="-1"><div class="section-head"><h2 id="heading">Архитектура</h2><span class="sub" id="section-note"></span></div>
@@ -38,7 +40,7 @@ const repoStatus={available:"Публичный, доступен",archived:"А�
 const ciStatus={success:"Успешно",failure:"Ошибка",cancelled:"Отменён",skipped:"Пропущен",timed_out:"Тайм-аут",in_progress:"Выполняется",queued:"В очереди",completed:"Завершён",neutral:"Нейтрально",waiting:"Ожидает"};
 const valueOrUnknown=v=>v??"Не проверено";
 const stateText=(o,field)=>o?.[field]==="ok"?"Получено":o?.[field]==="http-404"?"Нет данных / недоступно":"Не проверено";
-function sourceRows(key){return key==="architecture"||key==="integrations"?integrationRows:data[key]}
+function sourceRows(key){return key==="graph"?data.graph.nodes:key==="architecture"||key==="integrations"?integrationRows:data[key]}
 function formatDate(value){return value?value.replace("T"," ").replace("Z"," UTC"):"Не проверено"}
 function repoDetails(row){
  const o=observationsFor(row), d=make("details",undefined,"github-detail");
@@ -88,7 +90,105 @@ const button=(label,fn,cls)=>{const b=make("button",label,cls);b.type="button";b
 const badge=s=>{const el=make("span",statusName(s),"state");if(["verified","production-ready","verified-available","verified-ownership"].includes(s))el.dataset.tone="good";if(["blocked","rejected","unavailable"].includes(s))el.dataset.tone="amber";return el};
 const linkOk=url=>{try{const u=new URL(url);return u.protocol==="https:"&&u.hostname==="github.com"&&!u.username&&!u.password}catch{return false}};
 const link=(url,label)=>{const a=make("a",label);a.href=url;a.rel="noopener noreferrer";return a};
-const sections={architecture:["Архитектура","Группы и компоненты"],integrations:["Интеграции","GitHub и инженерная приёмка"],engines:["Движки","Каталог и состояние интеграций"],dependencies:["План","Зависимости и критерии приёмки"],capabilities:["Возможности","Предлагаемые владельцы"],skills:["Навыки","Профили маршрутизации"],projects:["Проекты","Публичные репозитории"]};
+const sections={architecture:["Архитектура","Группы и компоненты"],integrations:["Интеграции","GitHub и инженерная приёмка"],graph:["Граф","Связи из реестров"],engines:["Движки","Каталог и состояние интеграций"],dependencies:["План","Зависимости и критерии приёмки"],capabilities:["Возможности","Предлагаемые владельцы"],skills:["Навыки","Профили маршрутизации"],projects:["Проекты","Публичные репозитории"]};
+
+const graphNodes=new Map(data.graph.nodes.map(n=>[n.id,n]));
+const graphEdges=data.graph.edges;
+const graphKinds={engine:"Движок",capability:"Возможность",stage:"Этап"};
+const edgeNames={primary:"Целевой владелец",related:"Связанный инструмент",prerequisite:"Предшествующий этап", "stage-component":"Компонент этапа"};
+const graphName=n=>n.kind==="stage"?String(n.ref).padStart(2,"0")+" "+(L.stages[n.ref]||n.name):n.kind==="capability"?(L.capabilities[n.ref]||n.name):n.name;
+let graphFocus="stage:1",graphKind="",graphQuery="",graphEdgeKind="",graphHistory=[],graphObserver=null;
+function graphNeighbors(id){return graphEdges.filter(e=>e.source===id||e.target===id)}
+function chooseGraph(id,remember=true){
+ if(!graphNodes.has(id))return;
+ if(remember&&graphFocus!==id)graphHistory.push(graphFocus);
+ graphFocus=id;renderGraph();
+ $("graph-focus")?.focus({preventScroll:true});
+}
+function showGraphDetail(node){
+ if(node.kind==="engine"){openEngine(node.ref);return}
+ if(node.kind==="stage"){select("dependencies");const el=$("stage-"+node.ref);el?.focus();el?.scrollIntoView({block:"start"});return}
+ select("capabilities");$("query").value=graphName(node);render();$("heading").scrollIntoView({block:"start"});
+}
+function graphNodeButton(node,label,fn,cls="graph-node"){
+ const b=button("",fn,cls);b.dataset.node=node.id;
+ b.append(make("strong",graphName(node)),make("small",label||graphKinds[node.kind]),badge(node.status));return b
+}
+function stageClosure(id){
+ const found=new Set(),pending=[id];
+ while(pending.length){
+ const target=pending.pop();
+ for(const edge of graphEdges){if(edge.kind==="prerequisite"&&edge.target===target&&!found.has(edge.source)){found.add(edge.source);pending.push(edge.source)}}
+ }
+ return [...found].sort((a,b)=>graphNodes.get(a).ref-graphNodes.get(b).ref)
+}
+function graphPanel(node){
+ const panel=make("section",undefined,"graph-panel");
+ const controls=make("div",undefined,"graph-top");
+ const back=button("Назад по графу",()=>{const id=graphHistory.pop();if(id)chooseGraph(id,false)});back.disabled=!graphHistory.length;
+ controls.append(back,button("Открыть в каталоге",()=>showGraphDetail(node)));
+ panel.append(controls);
+ const relations=graphNeighbors(node.id).filter(e=>!graphEdgeKind||e.kind===graphEdgeKind);
+ const incoming=relations.filter(e=>e.target===node.id),outgoing=relations.filter(e=>e.source===node.id);
+ const selector=make("select");selector.id="graph-edge-kind";selector.setAttribute("aria-label","Тип связи");opts(selector,"Все типы связей",Object.entries(edgeNames));selector.value=graphEdgeKind;selector.addEventListener("change",()=>{graphEdgeKind=selector.value;renderGraph();$("graph-edge-kind")?.focus()});
+ panel.append(selector);
+ const canvas=make("div",undefined,"graph-canvas");
+ const side=(rows,dir)=>{
+ const lane=make("div",undefined,"graph-lane "+dir);
+ lane.append(make("h3",dir==="incoming"?"Входящие связи":"Исходящие связи"));
+ if(!rows.length)lane.append(make("p","Нет связей этого типа","graph-none"));
+ for(const edge of rows){const other=graphNodes.get(dir==="incoming"?edge.source:edge.target);const b=graphNodeButton(other,edgeNames[edge.kind],()=>chooseGraph(other.id));b.dataset.edge=edge.kind;lane.append(b)}
+ return lane;
+ };
+ const focal=make("div",undefined,"graph-center");const root=make("article",undefined,"graph-root");root.id="graph-focus";root.tabIndex=-1;root.append(make("small",graphKinds[node.kind]),make("h3",graphName(node)),badge(node.status),make("p",incoming.length+" входящих · "+outgoing.length+" исходящих"));focal.append(root);
+ canvas.append(side(incoming,"incoming"),focal,side(outgoing,"outgoing"));panel.append(canvas);
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.classList.add("graph-wires");svg.setAttribute("aria-hidden","true");canvas.prepend(svg);
+ function draw(){
+ if(!canvas.isConnected||window.innerWidth<=980){svg.replaceChildren();return}
+ const frame=canvas.getBoundingClientRect(),r=root.getBoundingClientRect();
+ svg.setAttribute("viewBox","0 0 "+frame.width+" "+frame.height);svg.replaceChildren();
+ for(const b of canvas.querySelectorAll(".graph-node")){
+ const q=b.getBoundingClientRect(),incoming=b.closest(".incoming")!==null;
+ const x1=(incoming?q.right:r.right)-frame.left,y1=(incoming?(q.top+q.bottom):(r.top+r.bottom))/2-frame.top;
+ const x2=(incoming?r.left:q.left)-frame.left,y2=(incoming?(r.top+r.bottom):(q.top+q.bottom))/2-frame.top;
+ const mid=(x1+x2)/2,wire=document.createElementNS(svg.namespaceURI,"path");
+ wire.setAttribute("d","M"+x1+" "+y1+" C"+mid+" "+y1+" "+mid+" "+y2+" "+x2+" "+y2);
+ wire.setAttribute("class","graph-wire "+(["related","stage-component"].includes(b.dataset.edge)?"secondary-wire":""));
+ svg.append(wire);
+ }
+ }
+ graphObserver?.disconnect();graphObserver=new ResizeObserver(draw);graphObserver.observe(canvas);requestAnimationFrame(draw);
+ const legend=make("p","Направление: источник → цель. Сплошная линия — владелец или предшествующий этап; пунктир — связь инструмента с возможностью или этапом. Все связи описывают план, а не работающие сетевые соединения.","graph-legend");panel.append(legend);
+ if(node.kind==="stage"){
+ const closure=stageClosure(node.id);
+ const impact=make("section",undefined,"graph-impact");impact.append(make("h3","Все предварительные этапы"),make("p",closure.length?"Транзитивные зависимости: "+closure.length:"Предварительные этапы не требуются."));
+ const links=make("div",undefined,"graph-pills");for(const id of closure)links.append(button(graphName(graphNodes.get(id)),()=>chooseGraph(id)));impact.append(links);panel.append(impact);
+ }
+ return panel;
+}
+function renderGraph(){
+ graphObserver?.disconnect();
+ const host=$("results");host.replaceChildren();
+ const node=graphNodes.get(graphFocus)||data.graph.nodes[0];if(!node){$("count").textContent="Граф пуст";return}
+ graphFocus=node.id;
+ $("count").textContent=data.graph.nodes.length+" узлов · "+graphEdges.length+" направленных связей";
+ const header=make("section",undefined,"graph-search");
+ const filters=make("div",undefined,"graph-filters");
+ const q=make("input");q.id="graph-query";q.type="search";q.placeholder="Найти узел";q.setAttribute("aria-label","Поиск узла графа");q.value=graphQuery;
+ const kind=make("select");kind.id="graph-kind";kind.setAttribute("aria-label","Тип узла");opts(kind,"Все типы узлов",Object.entries(graphKinds));kind.value=graphKind;
+ const picker=make("select");picker.id="graph-picker";picker.setAttribute("aria-label","Выбрать узел");
+ function updatePicker(){
+ const query=graphQuery.trim().toLowerCase();
+ const rows=data.graph.nodes.filter(n=>(!graphKind||n.kind===graphKind)&&(!query||[graphName(n),n.name,n.id,statusName(n.status)].join(" ").toLowerCase().includes(query)));
+ opts(picker,rows.length?"Выберите узел ("+rows.length+")":"Ничего не найдено",rows.map(n=>[n.id,graphName(n)]));
+ picker.value=rows.some(n=>n.id===graphFocus)?graphFocus:"";picker.disabled=!rows.length;
+ }
+ q.addEventListener("input",()=>{graphQuery=q.value;updatePicker()});kind.addEventListener("change",()=>{graphKind=kind.value;updatePicker()});
+ picker.addEventListener("change",()=>{if(picker.value)chooseGraph(picker.value)});
+ const reset=button("Сбросить граф",()=>{graphKind="";graphQuery="";graphEdgeKind="";graphHistory=[];chooseGraph("stage:1",false)});
+ filters.append(q,kind,picker,reset);header.append(filters);updatePicker();host.append(header,graphPanel(node));
+}
+
 let current="architecture";
 let opened=new Set(['foundation']);
 let expandEngine=null;
@@ -96,7 +196,7 @@ const counts=[["Компоненты",data.engines.length],["Существую�
 for(const [label,value] of counts){const el=make("div",undefined,"metric");el.append(make("strong",value),make("span",label));$("metrics").append(el)}
 for(const [key,[label]] of Object.entries(sections)){const b=button(label,()=>select(key));b.dataset.key=key;b.append(make("small",key==="architecture"?Object.keys(L.groups).length:sourceRows(key).length));$("tabs").append(b)}
 function opts(select,first,entries){select.replaceChildren(new Option(first,""));for(const [value,label] of entries)select.append(new Option(label,value))}
-function select(key,engine=null){current=key;expandEngine=engine;$("heading").textContent=sections[key][0];$("section-note").textContent=sections[key][1];$("query").value=engine?nameOf(engine):"";for(const b of $("tabs").children)b.setAttribute("aria-pressed",String(b.dataset.key===key));const items=sourceRows(key);opts($("status"),"Все статусы",[...new Set(items.map(stateOf))].filter(Boolean).map(s=>[s,statusName(s)]));opts($("group"),"Все модули",Object.entries(L.groups));$("group").hidden=!["architecture","engines","integrations"].includes(key);render()}
+function select(key,engine=null){current=key;$("filters").hidden=key==="graph";expandEngine=engine;$("heading").textContent=sections[key][0];$("section-note").textContent=sections[key][1];$("query").value=engine?nameOf(engine):"";for(const b of $("tabs").children)b.setAttribute("aria-pressed",String(b.dataset.key===key));const items=sourceRows(key);opts($("status"),"Все статусы",[...new Set(items.map(stateOf))].filter(Boolean).map(s=>[s,statusName(s)]));opts($("group"),"Все модули",Object.entries(L.groups));$("group").hidden=!["architecture","engines","integrations"].includes(key);render()}
 function searchText(key,row){return [JSON.stringify(row),titleOf(key,row),roleOf(key,row),statusName(stateOf(row)),groupName(row.group),L.kinds[row.kind],...(row.related||[]).map(nameOf),nameOf(row.primary),...(row.engines||[]).map(nameOf),key==="dependencies"?L.gates[row.id]:""].filter(Boolean).join(" ").toLowerCase()}
 function filtered(key){const source=sourceRows(key);const q=$("query").value.trim().toLowerCase();const s=$("status").value;const g=$("group").hidden?"":$("group").value;return source.filter(row=>(!s||stateOf(row)===s)&&(!g||row.group===g)&&(!q||searchText(key,row).includes(q)))}
 function openEngine(id){select("engines",id);$("heading").scrollIntoView({block:"start"});$("results").querySelector("details[open] summary")?.focus({preventScroll:true})}
@@ -107,7 +207,7 @@ if(key==="capabilities"){const p=make("p","Владелец: ");p.append(button(
 if(key==="projects"){if(row.pilot)el.append(make("p","Предлагаемый пилот"));if(linkOk(row.url))el.append(link(row.url,"Открыть репозиторий"));el.append(repoDetails(row))}return el}
 function tree(items){const root=make("div",undefined,"tree");const node=make("div",undefined,"root-node");node.append(make("h3","Ventry Engineering"),make("p","Защищённый MCP-шлюз · память · изолированные движки · проверяемая доставка"));root.append(node);const controls=make("div",undefined,"branch-controls");controls.append(button("Развернуть всё",()=>{opened=new Set(Object.keys(L.groups));render()}),button("Свернуть всё",()=>{opened.clear();render()}));root.append(controls);const branches=make("div",undefined,"branches");for(const [id,label] of Object.entries(L.groups)){const rows=items.filter(x=>x.group===id);if(!rows.length)continue;const d=make("details",undefined,"branch");d.dataset.group=id;d.open=opened.has(id)||Boolean($("query").value.trim());d.append(make("summary",label+" ("+rows.length+")"));for(const row of rows){const leaf=make("div",undefined,"leaf");leaf.append(button(row.name,()=>openEngine(row.id)),badge(row.status));d.append(leaf)}d.addEventListener("toggle",()=>{if(d.open)opened.add(id);else opened.delete(id)});branches.append(d)}root.append(branches);return root}
 function roadmap(items){const wrap=make("div",undefined,"roadmap");for(const s of items){const el=make("article",undefined,"stage");el.id="stage-"+s.id;el.tabIndex=-1;el.append(make("div",String(s.id).padStart(2,"0"),"stage-id"));const body=make("div");const top=make("div",undefined,"entry-top");top.append(make("h3",stageName(s)),badge(s.status));body.append(top,make("p",L.gates[s.id]||s.gate));const deps=make("div",undefined,"deps");deps.append(make("small",s.depends_on.length?"После этапов:":"Без предварительных этапов"));for(const id of s.depends_on){const target=stageById.get(id);deps.append(button(String(id).padStart(2,"0")+" "+stageName(target),()=>{let targetEl=$("stage-"+id);if(!targetEl){$("query").value="";$("status").value="";render();targetEl=$("stage-"+id)}targetEl?.focus();targetEl?.scrollIntoView({block:"start"})},"dep"))}body.append(deps);if(s.engines.length){const links=make("div",undefined,"engine-links");for(const id of s.engines)links.append(button(nameOf(id),()=>openEngine(id)));body.append(links)}el.append(body);wrap.append(el)}return wrap}
-function render(){const items=filtered(current);const total=sourceRows(current).length;$("count").textContent=items.length+" из "+total;$("results").replaceChildren();if(current==="integrations")$("results").append(syncOverview());if(!items.length){const box=make("div",undefined,"empty");box.append(make("h3","Ничего не найдено"),make("p","Измените запрос или сбросьте фильтры."));$("results").append(box);return}if(current==="architecture")$("results").append(tree(items));else if(current==="dependencies")$("results").append(roadmap(items));else if(current==="integrations"){const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(integrationDetail(row));$("results").append(wrap)}else{const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(card(current,row));$("results").append(wrap)}}
+function render(){if(current==="graph"){renderGraph();return}graphObserver?.disconnect();const items=filtered(current);const total=sourceRows(current).length;$("count").textContent=items.length+" из "+total;$("results").replaceChildren();if(current==="integrations")$("results").append(syncOverview());if(!items.length){const box=make("div",undefined,"empty");box.append(make("h3","Ничего не найдено"),make("p","Измените запрос или сбросьте фильтры."));$("results").append(box);return}if(current==="architecture")$("results").append(tree(items));else if(current==="dependencies")$("results").append(roadmap(items));else if(current==="integrations"){const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(integrationDetail(row));$("results").append(wrap)}else{const wrap=make("div",undefined,"cards");for(const row of items)wrap.append(card(current,row));$("results").append(wrap)}}
 for(const id of ["query","group","status"])$(id).addEventListener(id==="query"?"input":"change",()=>{expandEngine=null;render()});
 $("reset").addEventListener("click",()=>select(current));
 select(current);
