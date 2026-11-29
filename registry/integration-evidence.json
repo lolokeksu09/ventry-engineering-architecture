@@ -78,5 +78,13 @@
     "gate": "Pinned original scanner ran in inventory mode; verified execution, findings require triage",
     "result": "PASS",
     "url": "https://github.com/lolokeksu09/ECC/actions/runs/46150112772"
+  },
+  {
+    "engine": "repomix",
+    "revision": "870abcaba863421fc6f3f2046d0650f7a3d9567d",
+    "at": "2026-11-28T22:14:01Z",
+    "gate": "Native execution through local authenticated MCP 2026 gateway: repository allowlist denial, pack, read and search with explicit fixture Git egress",
+    "result": "PASS",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
   }
 ]
