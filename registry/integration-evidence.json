@@ -86,5 +86,13 @@
     "gate": "Native execution through local authenticated MCP 2026 gateway: repository allowlist denial, pack, read and search with explicit fixture Git egress",
     "result": "PASS",
     "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
+  },
+  {
+    "engine": "ecc-agentshield",
+    "revision": "b0891303bdcd6037376a94263d45cfd2ff3dfb98",
+    "at": "2026-11-29T04:36:43Z",
+    "gate": "Original scanner repeat and source triage: 316 SHA-512 npm integrity digest matches and one Rails guidance match, with 334 example or documentation findings still under review",
+    "result": "PASS",
+    "url": "https://github.com/lolokeksu09/ventry-engineering-architecture/issues/8"
   }
 ]
