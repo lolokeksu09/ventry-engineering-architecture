@@ -35,6 +35,24 @@ Acceptance: an architecture audit must explicitly record CI/CD findings and prio
 
 References: [GitHub Actions dependency caching](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows), [Gradle setup action](https://github.com/gradle/actions/tree/main/setup-gradle), [Android emulator runner](https://github.com/ReactiveCircus/android-emulator-runner), [GitHub Actions artifacts](https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts).
 
+## Accepted Raschet reference and project rollout
+
+The accepted [Raschet CI configuration](https://github.com/lolokeksu09/dolg-book/blob/963c22079775a13dbd17fcab3237a968dafd3b3c/docs/CI-EFFICIENCY.md#accepted-baseline) is the reference implementation, not a universal timing guarantee or a copy-paste workflow. Measured native smoke critical path 20:25 → 7:12 (64.7% observed reduction; not a controlled identical-revision causal comparison), 88 fresh instrumented tests at that revision, all UI assertions. Independent instrumentation/UI lanes, fail-closed aggregate, pristine compatible AVD, debug task-output cache, bounded authenticated UI probing, adaptive waits and validated synthetic input batching. The direct cold-boot experiment #57 was rejected after an unsuccessful warm run and no demonstrated benefit.
+
+For every project, keep the same checks and signing/release trust boundaries. Use a single compatible Gradle cache provider where applicable, enable PR-scoped build cache reuse for eligible debug artifacts, keep test verdicts fresh, and reuse same-run artifacts when already supported. Parallelize only independent measured bottlenecks. Do not copy Raschet's UI probe, application state, test counts or emulator profile into unrelated workflows. Keep optional/manual hardware suites optional unless the owner explicitly changes the scope. Treat CI timing as an evidence-based reference rather than a fixed SLA. Optimize on real regression or material bottleneck; avoid repeated runs without a distinct verification purpose.
+
+Rollout tracking (2026-11-29; PRs proposed, not accepted until applicable checks and measurement pass):
+
+| Component | Scoped change | Evidence |
+|---|---|---|
+| Ventry Admin | Existing clean AVD composite; debug-only output reuse; real API/SSH and owner signing preserved | [Ventry #104](https://github.com/lolokeksu09/Ventry/pull/104) |
+| Legion Control | Debug task-output reuse, fresh unit/lint, existing Rust/JNI/SBOM/OSV and exact APK handoff preserved | [Legion-Control #103](https://github.com/lolokeksu09/Legion-Control/pull/103) |
+| MONOLITH | Existing Gradle cache retained, PR-scoped reuse, fresh checks, unchanged signed release | [MONOLITH #62](https://github.com/lolokeksu09/MONOLITH/pull/62) |
+| MONOLITH-TV | Cache four existing preview variants, fresh tests/lint, TV device acceptance unchanged | [MONOLITH-TV #10](https://github.com/lolokeksu09/MONOLITH-TV/pull/10) |
+| Vitrum | Single Gradle provider in PR checks, Debug/Clone output reuse, existing verification and release paths preserved | [Vitrum #167](https://github.com/lolokeksu09/Vitrum/pull/167) |
+
+Acceptance remains component-specific. No unmeasured speedup, signed publication, physical acceptance, or production deployment is implied by these PRs. Record subsequent evidence in responsible repositories; this table is the initial rollout index, not a live job status dashboard.
+
 ## Evidence record
 Record in the responsible PR, issue or approved private operational log:
 - Task and acceptance criterion.
