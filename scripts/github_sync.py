@@ -18,6 +18,8 @@ REPO = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 SHA = re.compile(r"[0-9a-f]{40}")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 LIMIT = 2_000_000
+CI_EVENTS = {"push", "pull_request", "workflow_dispatch", "schedule", "release", "workflow_call"}
+MAX_JOB_SECONDS = 7 * 24 * 3600
 RUN_STATES = {"queued", "in_progress", "completed", "waiting", "requested", "pending"}
 CONCLUSIONS = {"success", "failure", "cancelled", "skipped", "timed_out", "action_required", "neutral", "stale", "startup_failure"}
 
@@ -77,8 +79,68 @@ def runs_items(raw):
     return [{"id":number(x["id"]), "head_sha":sha(x.get("head_sha")),
              "status":x.get("status") if x.get("status") in RUN_STATES else None,
              "conclusion":x.get("conclusion") if x.get("conclusion") in CONCLUSIONS else None,
-             "updated_at":timestamp(x.get("updated_at"))}
+             "updated_at":timestamp(x.get("updated_at")),
+             "workflow_id":number(x.get("workflow_id")),
+             "run_attempt":number(x.get("run_attempt")),
+             "event":x.get("event") if isinstance(x.get("event"),str) and x["event"] in CI_EVENTS else None}
             for x in rows if isinstance(x,dict) and number(x.get("id"))][:5]
+
+def epoch(value):
+    if not timestamp(value):
+        return None
+    try:
+        return int(datetime.strptime(value,"%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp())
+    except (ValueError, OverflowError):
+        return None
+
+def job_timing(raw, run_id, attempt):
+    """Only complete, identity-matched attempt samples yield wall and runner seconds."""
+    if not isinstance(raw,dict) or not isinstance(raw.get("jobs"),list):
+        return None
+    rows=raw["jobs"]
+    if not 0 < len(rows) <= 100 or number(raw.get("total_count")) != len(rows):
+        return None
+    intervals=[]
+    seen=set()
+    for j in rows:
+        if not isinstance(j,dict) or j.get("run_id")!=run_id or j.get("run_attempt")!=attempt or j.get("status")!="completed":
+            return None
+        jid=number(j.get("id"))
+        if not jid or jid in seen:
+            return None
+        seen.add(jid)
+        conclusion=j.get("conclusion")
+        if not isinstance(conclusion,str) or conclusion not in CONCLUSIONS:
+            return None
+        if conclusion=="skipped":
+            continue
+        start,end=epoch(j.get("started_at")),epoch(j.get("completed_at"))
+        if start is None or end is None or not 0 <= end-start <= MAX_JOB_SECONDS:
+            return None
+        intervals.append((start,end))
+    if not intervals:
+        return None
+    wall=max(b for a,b in intervals)-min(a for a,b in intervals)
+    if not 0 <= wall <= MAX_JOB_SECONDS:
+        return None
+    return {"wall_seconds":wall,"runner_seconds":sum(b-a for a,b in intervals),
+            "active_jobs":len(intervals),"longest_job_seconds":max(b-a for a,b in intervals)}
+
+def observe_timings(key, runs, get):
+    # At most five additional requests per extended repository. Never fetch logs or artifacts.
+    for run in runs:
+        run["timing"]=None
+        run["timing_result"]="not-completed"
+        if run["status"]!="completed":
+            continue
+        if not run["id"] or not run["run_attempt"] or not run["workflow_id"]:
+            run["timing_result"]="missing-identity"
+            continue
+        path=f"{key}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100"
+        raw,result=get(path)
+        timing=job_timing(raw,run["id"],run["run_attempt"]) if result=="ok" else None
+        run["timing"]=timing
+        run["timing_result"]="ok" if timing is not None else "incomplete" if result=="ok" else result
 
 def observe(key, extended, get=api_get):
     """Only public identity-matched repositories may contribute metadata."""
@@ -110,6 +172,7 @@ def observe(key, extended, get=api_get):
             runs,result=get(key+"/actions/runs?per_page=5&branch="+quote(branch,safe=""))
             row["ci_result"]=result
             row["runs"]=runs_items(runs) if result=="ok" else []
+            observe_timings(key,row["runs"],get)
         else:
             row.update(head_result="unavailable",ci_result="unavailable",runs=[])
         issues,result=get(key+"/issues?state=open&sort=updated&direction=desc&per_page=30")

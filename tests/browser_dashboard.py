@@ -156,7 +156,7 @@ def main():
              "default_branch":"main","updated_at":at,"pushed_at":at,"open_issues_and_prs":3,
              "release_result":"ok","release":{"id":12,"tag":"v-fixture","published_at":at},
              "head_result":"ok","head_sha":revision,"ci_result":"ok",
-             "runs":[{"id":42,"head_sha":revision,"status":"completed","conclusion":"success","updated_at":at}],
+             "runs":[{"id":42,"head_sha":revision,"status":"completed","conclusion":"success","updated_at":at,"workflow_id":7,"event":"push","run_attempt":1,"timing_result":"ok","timing":{"wall_seconds":432,"runner_seconds":705,"active_jobs":3,"longest_job_seconds":426}}],
              "issues_result":"ok","issues":[{"number":5,"updated_at":at}],"prs_result":"ok","prs":[{"number":8,"updated_at":at}]}
         summary={"at":at,"total":1,"available":1,"archived":0,"unverified":0}
         snapshot={"version":1,"collected_at":at,"summary":summary,"history":[summary],"repos":{"lolokeksu09/ecc":row}}
@@ -191,7 +191,9 @@ def main():
             assert not errors,errors
             page.locator('nav button[data-key="quality"]').click()
             page.get_by_role("combobox",name="Фильтр CI").select_option("PASS")
-            expect(page.locator(".quality-repo")).to_have_count(1)
+            expect(page.locator(".quality-repo[data-repo]")).to_have_count(1)
+            expect(page.locator("[data-timing-repo=\'lolokeksu09/ecc\']")).to_contain_text("7 мин 12 с")
+            expect(page.locator("[data-timing-repo=\'lolokeksu09/ecc\']")).to_contain_text("11 мин 45 с")
             expect(page.locator(".quality-repo[data-repo='lolokeksu09/ecc']")).to_contain_text("PASS")
             expect(page.get_by_text("GHSA-fixture",exact=True)).to_be_visible()
             expect(page.get_by_text("ECC · Fixture gate",exact=True)).to_be_visible()
