@@ -207,6 +207,39 @@ function ciAtHead(o){
  if(runs.every(r=>r.status==="completed"&&r.conclusion==="success"))return {state:"PASS",runs};
  return {state:"NOT RUN",runs}
 }
+function durationText(n){
+ if(!Number.isSafeInteger(n)||n<0)return "—";
+ return Math.floor(n/60)+" мин "+String(n%60).padStart(2,"0")+" с"
+}
+function ciTimingPanel(keys){
+ const box=make("section",undefined,"quality-section");
+ box.append(make("h3","Эффективность CI"),make("p","До 5 последних запусков основной ветки на репозиторий. Время от старта первой до окончания последней активной задачи; runner-время — сумма задач. Очередь до старта не включена. Сравнение наблюдений одного workflow/event не доказывает ускорение: SHA, кэш и runner могут различаться."));
+ let count=0;
+ for(const [key,row] of keys){
+ const o=observations[key];
+ const runs=Array.isArray(o?.runs)?o.runs:[];
+ if(!runs.length)continue;
+ const line=make("article",undefined,"quality-repo");line.dataset.timingRepo=key;
+ line.append(make("h3",row.name));count++;
+ for(let i=0;i<runs.length;i++){
+ const run=runs[i];const t=run.timing;
+ const entry=make("div",undefined,"sync-run");
+ entry.append(link("https://github.com/"+key+"/actions/runs/"+run.id,"CI #"+run.id));
+ const known=run.timing_result==="ok"&&t&&Number.isSafeInteger(t.wall_seconds)&&t.wall_seconds>=0&&Number.isSafeInteger(t.runner_seconds)&&t.runner_seconds>=t.wall_seconds;
+ const msg=known?"Время "+durationText(t.wall_seconds)+" · runner "+durationText(t.runner_seconds)+" · задач "+t.active_jobs:"Время неизвестно";
+ entry.append(make("small",msg));
+ if(known&&run.conclusion==="success"&&run.workflow_id&&run.event){
+ const prev=runs.slice(i+1).find(p=>p.workflow_id===run.workflow_id&&p.event===run.event&&p.conclusion==="success"&&p.timing_result==="ok"&&Number.isSafeInteger(p.timing?.wall_seconds)&&p.timing.wall_seconds>0);
+ if(prev){const delta=Math.round(100*(t.wall_seconds-prev.timing.wall_seconds)/prev.timing.wall_seconds);entry.append(make("small","Δ к CI #"+prev.id+": "+(delta>0?"+":"")+delta+"% · наблюдение"))}
+ }
+ line.append(entry)
+ }
+ box.append(line)
+ }
+ if(!count)box.append(make("p","Нет полученных запусков."));
+ box.append(make("p","Попадания кэша, точный критический путь по DAG и причины регрессии из публичных метаданных не выводятся.","quality-note"));
+ return box
+}
 function renderQuality(){
  const host=$("results");host.replaceChildren();
  $("count").textContent="Проверки панели, публичный CI и инженерная приёмка";
@@ -241,7 +274,7 @@ function renderQuality(){
  ci.append(line)
  }
  if(!rows.some(r=>!qualityFilter||r.state===qualityFilter))ci.append(make("p","Нет репозиториев с таким результатом."));
- host.append(ci);
+ host.append(ci,ciTimingPanel(keys));
  const acceptance=make("section",undefined,"quality-section");
  acceptance.append(make("h3","Инженерная приёмка"),make("p","Явные свидетельства по точной ревизии; CI и OSV не повышают статус интеграции."));
  for(const r of ["PASS","FAIL","NOT RUN"])acceptance.append(qualityRow(r+" · записи",r,String(evidence.filter(e=>e.result===r).length)));
