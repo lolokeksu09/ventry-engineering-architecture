@@ -1,5 +1,7 @@
 # AGENTS.md — Ventry Engineering
 
+[REPO_MAP.md](REPO_MAP.md) — карта исходников, документации и тестов по задачам.
+
 ## Scope and entry point
 This repository is the public architecture and planning record, not a deployment or execution repository. Start here and read [README.md](README.md) for the canonical target architecture and upstream catalog. For implementation, inspect the target repository's own instructions and actual revision. Do not copy this repository's rules into every project.
 
