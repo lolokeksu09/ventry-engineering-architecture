@@ -10,12 +10,18 @@ These are documented target design decisions from the architecture plan, not imp
 | ADR-004 | Separate public architecture from private operations | Maintain a usable public plan without exposing operational data | Adopted documentation boundary |
 | ADR-005 | Evidence-driven promotion of integrations | Prevent equating catalog entries or mocks with working integrations | Adopted documentation rule |
 | ADR-006 | MONOLITH as a proposed end-to-end pilot | Exercise architecture, design, device QA, performance and delivery | Proposed target |
-
-| ADR-007 | VEP: shared delivery contract and one owner per phase | Reuse existing routing, quality and project instructions without duplicate catalogs or workflows | Proposed adoption; project pilot required |
+| ADR-007 | VEP: shared delivery contract and one owner per phase | Reuse existing routing, quality and project instructions without duplicate catalogs or workflows | Central contract accepted; pilot linked; feature demonstration pending |
 
 ### ADR-007 — 10 December 2026
 
 Context: engineering packages overlap in lifecycle, review and testing. Alternatives: merge all skills into a new package (high maintenance), duplicate standards in every project (drift), or reference one central contract (selected). VEP extends the existing [agent workflow](AGENT-WORKFLOW.md#ventry-engineering-protocol-vep) and [quality gates](QUALITY-GATES.md#vep-patch-completion-and-self-correction). The architecture repository owns the contract; target repositories own their implementation, CI and release rules. No host configuration or runtime access is implied. Verify documentation and one authorized project pilot before broad rollout; revert a project pointer independently if it conflicts with local requirements.
+
+### Pilot evidence — 10 December 2026
+
+- Central contract accepted in [PR #17](https://github.com/lolokeksu09/ventry-engineering-architecture/pull/17), [validation run](https://github.com/lolokeksu09/ventry-engineering-architecture/actions/runs/48533936693), revision `47bf3a1ecffc551b81b7a1c95ee11726cb6892cf`.
+- MONOLITH-TV selected because no open PR or active CI was observed before the pilot. [PR #13](https://github.com/lolokeksu09/MONOLITH-TV/pull/13) changes only AGENTS.md; [PR CI](https://github.com/lolokeksu09/MONOLITH-TV/actions/runs/48535779562) passed existing unit, lint and four preview-build checks, with artifact upload. The pinned references were read back from [merged AGENTS.md](https://github.com/lolokeksu09/MONOLITH-TV/blob/45eeb3e299d3cf038c77301f646ea1672ade14b0/AGENTS.md). Adoption state: **linked**. [Main CI](https://github.com/lolokeksu09/MONOLITH-TV/actions/runs/48536119201) was still running when this record was prepared.
+- The documentation pilot is not proof of automatic host activation, functional-patch execution, hardware acceptance or production readiness. Demonstrate the workflow on the next authorized real project task, recording actual loaded skills, scope, revision and applicable evidence before broad rollout.
+- Vitrum has compatible engineering changes in [PR #296](https://github.com/lolokeksu09/Vitrum/pull/296), included in the active [qualification PR #303](https://github.com/lolokeksu09/Vitrum/pull/303). Do not alter the qualification branch as part of this rollout. After the pilot demonstration, reconcile the local contract and add the pinned reference in an independent eligible change.
 
 ## Recording a change
 Use a new ID and date; state context, alternatives, decision, consequences, ownership, required authorization, verification and rollback. Mark proposed/accepted/superseded explicitly; link evidence where public. Avoid copying unchanged README material. Changes to implementation require the relevant repository and user authorization.
