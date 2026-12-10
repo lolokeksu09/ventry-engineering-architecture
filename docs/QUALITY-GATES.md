@@ -62,3 +62,18 @@ Record in the responsible PR, issue or approved private operational log:
 - Follow-up or rollback action.
 
 The public architecture repository may contain sanitized summaries and public evidence links only. See [SECURITY.md](../SECURITY.md).
+
+## VEP patch completion and self-correction
+
+For each coherent work package, use the existing scope-specific gates above and target repository requirements. A gate is PASS only on observed evidence. NOT RUN (including queued or unavailable) and FAIL block a claim of full verification if the gate is mandatory. N/A requires a scope rationale; it is not a waiver.
+
+| Check | Acceptance |
+|---|---|
+| Functional completeness | Acceptance criteria mapped to actual implementation, including relevant failure/recovery paths; ports identify verified parity and remaining gaps |
+| Review | Diff reviewed for correctness, compatibility, security, unrelated changes and data risk |
+| Regression | Meaningful affected-path and adjacent checks; required CI remains intact |
+| Runtime and artifact | Applicable build/device/browser evidence on the relevant revision and variant; signed release identity separately verified where required |
+| Self-correction | Failure and fix recorded, affected gates rerun after change; unresolved blockers explicit |
+| Delivery and handoff | Exact candidate SHA, gate states and evidence, risk/rollback, delivery authorization and first unfinished dependency |
+
+Record selected workflow owner and actual specialist instructions used in the existing PR/handoff for substantial tasks. Skill usage is not verification evidence by itself. Do not duplicate passing checks for identical inputs and environment. For documentation-only adoption, use proportionate checks without claiming app runtime acceptance. See [VEP](AGENT-WORKFLOW.md#ventry-engineering-protocol-vep).

@@ -6,6 +6,8 @@
 This repository is the public architecture and planning record, not a deployment or execution repository. Start here and read [README.md](README.md) for the canonical target architecture and upstream catalog. For implementation, inspect the target repository's own instructions and actual revision. Do not copy this repository's rules into every project.
 
 ## Agent workflow
+Use the [Ventry Engineering Protocol (VEP)](docs/AGENT-WORKFLOW.md#ventry-engineering-protocol-vep) as the common delivery contract. Select one lifecycle owner and one owner per phase, with focused specialists; continue the current approved work package instead of restarting intake. Target repository constraints and required gates remain binding.
+
 1. Establish the user's goal, authorized scope, current repository/revision, existing PRs and blockers. Recover prior decisions; distinguish verified facts from proposals. Do not repeat completed work without changed inputs.
 2. Select the smallest relevant set of available skills (see [agent workflow](docs/AGENT-WORKFLOW.md)); do not assume installed, selected and invoked mean the same thing. Use authoritative documentation for uncertain APIs.
 3. For dependent or risky work, record an executable plan and acceptance criteria; reuse an approved plan. Track substantial work in issues/PRs when authorized. Prefer coherent functional changes over cosmetic-only patches, then refine UI/UX. Reuse shared implementations; avoid parallel duplicate features.

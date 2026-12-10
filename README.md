@@ -20,6 +20,8 @@
 | [Status & handoff](docs/STATUS.md) | Точка возобновления разработки |
 | [Decisions](docs/DECISIONS.md) | Архитектурные решения |
 
+The [Ventry Engineering Protocol (VEP)](docs/AGENT-WORKFLOW.md#ventry-engineering-protocol-vep) defines the common functional-patch workflow and [completion criteria](docs/QUALITY-GATES.md#vep-patch-completion-and-self-correction). Project adoption is tracked separately from host activation or runtime integration.
+
 ## Architecture Command Center (v0.9)
 
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Machine-readable registries](registry/README.md)
