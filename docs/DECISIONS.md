@@ -30,5 +30,15 @@ Context: engineering packages overlap in lifecycle, review and testing. Alternat
 - Adoption is **demonstrated for source implementation and CI**, not complete device acceptance or a measured improvement over other workflows. Actual broadcast delivery, focus/navigation, failure recovery on BOXY, screenshot review and permanent signing remain unverified. No release or device mutation. No failed gate was observed to demonstrate self-correction; host auto-activation is not proven.
 - Next: reconcile project-local rules with the pinned contract in isolated documentation changes when release chains permit. Preserve each project's mandatory checks; no automatic merge, release or duplication of existing engineering workflows. Complete TV-08 device acceptance separately before claiming feature readiness.
 
+### ADR-008 — 12 December 2026: goal-directed prompting
+
+**State:** proposed central documentation amendment; behavioral evaluation not run.
+
+Retain VEP and its local project ownership. Adopt the [goal-directed execution guidance](AGENT-WORKFLOW.md#goal-directed-execution-openai-guidance) based on the [official model guide](https://developers.openai.com/api/docs/guides/latest-model). Prefer acceptance criteria over redundant implementation prescriptions. Preserve design contracts, required checks and security boundaries. Alternatives rejected: blanket rewriting of all project prompts or replacing the current skill router. Future prompt reductions are isolated and evaluated against the current baseline using [the evaluation contract](QUALITY-GATES.md#prompt-and-model-change-evaluation).
+
+API model migration is separate and requires an authorized existing API integration and budget. If applicable, migrate the model identifier to `gpt-6.3-astra`, remove unsupported Pro mode and replace unsupported Ultrafast tier according to the host-specific guide. Persistent reasoning is an optional beta Responses API setting: deadline `24h`, hosted clock, no fixed reasoning effort in that request; use only with explicit budget and applicable permissions. No API call, host setting, plugin, service or product repository is changed by this amendment. See [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning).
+
+Owner: architecture repository for the contract; target repository and host owners for adoption. Rollback: revert the documentation amendment or retain the prior pinned project reference. Verification: documentation diff and CI; same-task behavioral evaluation remains a distinct gate.
+
 ## Recording a change
 Use a new ID and date; state context, alternatives, decision, consequences, ownership, required authorization, verification and rollback. Mark proposed/accepted/superseded explicitly; link evidence where public. Avoid copying unchanged README material. Changes to implementation require the relevant repository and user authorization.

@@ -6,7 +6,7 @@
 This repository is the public architecture and planning record, not a deployment or execution repository. Start here and read [README.md](README.md) for the canonical target architecture and upstream catalog. For implementation, inspect the target repository's own instructions and actual revision. Do not copy this repository's rules into every project.
 
 ## Agent workflow
-Use the [Ventry Engineering Protocol (VEP)](docs/AGENT-WORKFLOW.md#ventry-engineering-protocol-vep) as the common delivery contract. Select one lifecycle owner and one owner per phase, with focused specialists; continue the current approved work package instead of restarting intake. Target repository constraints and required gates remain binding.
+Use the [Ventry Engineering Protocol (VEP)](docs/AGENT-WORKFLOW.md#ventry-engineering-protocol-vep) as the common delivery contract. Select one lifecycle owner and one owner per phase, with focused specialists; continue the current approved work package instead of restarting intake. Target repository constraints and required gates remain binding. Apply the [goal-directed execution guidance](docs/AGENT-WORKFLOW.md#goal-directed-execution-openai-guidance): specify outcomes and checks, use independent judgment, change blocked approaches within scope and complete unblocked work.
 
 1. Establish the user's goal, authorized scope, current repository/revision, existing PRs and blockers. Recover prior decisions; distinguish verified facts from proposals. Do not repeat completed work without changed inputs.
 2. Select the smallest relevant set of available skills (see [agent workflow](docs/AGENT-WORKFLOW.md)); do not assume installed, selected and invoked mean the same thing. Use authoritative documentation for uncertain APIs.

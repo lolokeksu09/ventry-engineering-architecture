@@ -48,13 +48,25 @@ VEP unifies workflow ownership, not the skill packages themselves. It is a versi
 
 Use one phase owner across packages and normally one to three relevant specialists at a time. Honor requested expertise and necessary safety checks. Load the actual skill instructions before claiming application; record unavailable skills and fallback guidance. Do not copy upstream catalogs into project repositories, run duplicate review suites merely because two skills recommend them, or treat a named role as an independent agent.
 
+### Goal-directed execution (OpenAI guidance)
+
+Use the existing project prompt as the baseline. State the outcome, acceptance criteria, project conventions, delivery scope and required checks; let the agent choose implementation details. Remove a redundant broad style or process instruction individually, not whole sets of constraints. Compare each prompt change under the same production reasoning settings using [prompt evaluation](QUALITY-GATES.md#prompt-and-model-change-evaluation).
+
+- Reconsider assumptions when challenged; investigate uncertainty, explain evidence-backed disagreements and correct confirmed mistakes.
+- When a chosen approach fails, try another within the authorized scope. Respect independent technical dependencies, mandatory gates and permissions. Finish unblocked parts; disclose unresolved work. Do not silently substitute a different deliverable.
+- For substantial work, provide a short initial plan and meaningful updates at natural milestones. Where the application supports progress events, use roughly 60 seconds as a default cadence, subject to host rules; omit repetitive unchanged status updates.
+- For communications, use the intended audience and purpose; keep private working notes and irrelevant internal context out of the deliverable.
+- For code-driven animation, specify motion and interaction criteria rather than prescribing a rendering stack. Inspect rendered sequences when available, including continuity, timing and contact; static frames alone do not verify motion.
+
+Source: [Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model). These principles are host-independent guidance, not a change to the installed model, plugin configuration or tool grants.
+
 ### Coherent functional patches
 
 1. Recover the approved goal, target revision, active PR, constraints and acceptance criteria. For a continuation, resume the first unfinished dependency.
 2. Trace the existing real path and define a complete, bounded user-visible behavior with error handling, compatibility and recovery. For a port, inventory source behaviors and target parity; distinguish missing, partial and verified functionality.
 3. Implement a coherent work package including necessary UI, domain/data integration, tests and documentation. Do not fragment a single capability into cosmetic or arbitrary micro-patches. Separate independently reviewable dependencies where risk or rollback warrants it.
 4. Review the diff, run meaningful affected-path and adjacent regression checks, and retain mandatory repository checks. Device/UI and security gates follow actual scope. Consolidate reusable evidence; do not skip necessary intermediate checks to increase patch size.
-5. On failure, record the observed symptom and cause hypothesis, reproduce where possible, correct the owning mechanism, and rerun affected checks. Stop when blocked or retries cease producing new evidence. Never weaken a gate merely to make CI green.
+5. On failure, record the observed symptom and cause hypothesis, reproduce where possible, correct the owning mechanism, and rerun affected checks. Try a materially different authorized approach when useful; stop the affected path when a genuine dependency blocks it or further attempts cease producing new evidence. Continue independent work. Never weaken a gate merely to make CI green.
 6. Verify the exact candidate revision and applicable artifact, then deliver only within authorization. Preserve signing, release protections and data. A prepared PR is not a merge, release or deployment.
 7. Record results and the next dependency in the existing PR, issue or handoff. No new planning cycle without a changed goal, scope, risk or environment.
 

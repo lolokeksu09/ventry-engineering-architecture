@@ -20,7 +20,7 @@
 | [Status & handoff](docs/STATUS.md) | Точка возобновления разработки |
 | [Decisions](docs/DECISIONS.md) | Архитектурные решения |
 
-The [Ventry Engineering Protocol (VEP)](docs/AGENT-WORKFLOW.md#ventry-engineering-protocol-vep) defines the common functional-patch workflow and [completion criteria](docs/QUALITY-GATES.md#vep-patch-completion-and-self-correction). Project adoption is tracked separately from host activation or runtime integration.
+The [Ventry Engineering Protocol (VEP)](docs/AGENT-WORKFLOW.md#ventry-engineering-protocol-vep) defines the common functional-patch workflow and [completion criteria](docs/QUALITY-GATES.md#vep-patch-completion-and-self-correction). Project adoption is tracked separately from host activation or runtime integration. The [goal-directed execution guidance](docs/AGENT-WORKFLOW.md#goal-directed-execution-openai-guidance) and [prompt evaluation contract](docs/QUALITY-GATES.md#prompt-and-model-change-evaluation) adapt the OpenAI GPT-6.3 guide without changing runtime permissions or enabling a paid API.
 
 ## Architecture Command Center (v0.9)
 

@@ -77,3 +77,17 @@ For each coherent work package, use the existing scope-specific gates above and 
 | Delivery and handoff | Exact candidate SHA, gate states and evidence, risk/rollback, delivery authorization and first unfinished dependency |
 
 Record selected workflow owner and actual specialist instructions used in the existing PR/handoff for substantial tasks. Skill usage is not verification evidence by itself. Do not duplicate passing checks for identical inputs and environment. For documentation-only adoption, use proportionate checks without claiming app runtime acceptance. See [VEP](AGENT-WORKFLOW.md#ventry-engineering-protocol-vep).
+
+## Prompt and model change evaluation
+
+For a proposed prompt simplification or model migration, preserve a baseline and compare representative tasks with the same inputs, repository revision, available tools, reasoning settings and acceptance rubric. Change one prompt instruction or setting at a time; avoid attributing effects to an unisolated bundle. Use repeated runs where feasible and retain the prior version for rollback.
+
+| Fixture | What to observe |
+|---|---|
+| Existing feature or port | Functional completeness, compatibility, scope, real required checks |
+| Reported defect with a failed first approach | Root-cause evidence, alternative in-scope approach, meaningful regression |
+| UI or animation task | Rendered behavior, agreed design requirements and relevant accessibility |
+| Partial blocker | Independent work completed; missing deliverable explicitly identified |
+| User challenges a conclusion | Reassessment grounded in evidence rather than automatic agreement |
+
+Record actual task pass/fail, missing mandatory checks, unnecessary tool calls, input/output usage, elapsed time and cost when observable. A prompt edit or successful documentation CI alone does not demonstrate improved agent behavior. Do not weaken existing acceptance criteria. For unavailable evaluation access, mark NOT RUN and retain the baseline; no claim of improvement or automatic rollout. See [OpenAI model guidance](https://developers.openai.com/api/docs/guides/latest-model).
