@@ -47,5 +47,31 @@ Owner: architecture repository for the contract; target repository and host owne
 - Adoption is demonstrated for one further implementation and PR CI, not for hardware or controlled baseline comparison. No pre-fix red run, independent reviewer, device test, or autonomous host activation was observed. No paid API was activated. The local MONOLITH-TV pin remains the earlier VEP revision; this task applied the new guidance additionally.
 - Rollout inventory: existing [MONOLITH documentation PR #104](https://github.com/lolokeksu09/MONOLITH/pull/104) references the earlier contract and [its CI passed](https://github.com/lolokeksu09/MONOLITH/actions/runs/48540122578). Other feature/release PRs are open in MONOLITH, Vitrum, Legion Control and Raschet. Do not start duplicate adoption PRs or modify active release chains. Reconcile the existing adoption PR with current main and the accepted central revision when eligible; preserve local constraints. Controlled same-task evaluation remains NOT RUN; do not infer faster or better model outcomes from documentation or CI.
 
+### ADR-008 rollout checkpoint and static comparison — 12 December 2026
+
+Central contract `f940fd0e2b098bb48bbb12afe7f60a8395194f6d`; read back the local references at the exact merged revisions. Adoption states are independent of device acceptance and controlled model evaluation.
+
+| Project | Merged documentation or pilot evidence | Adoption state |
+|---|---|---|
+| MONOLITH | [#104](https://github.com/lolokeksu09/MONOLITH/pull/104), `a9f19d5e87eca2f61f52efdd1105a23f067156b1`, [main CI](https://github.com/lolokeksu09/MONOLITH/actions/runs/48946589759) PASS | Linked |
+| MONOLITH-TV | [#15](https://github.com/lolokeksu09/MONOLITH-TV/pull/15), [main CI](https://github.com/lolokeksu09/MONOLITH-TV/actions/runs/48944800671) PASS; [#16](https://github.com/lolokeksu09/MONOLITH-TV/pull/16) updates the old local pin, pending CI and merge | Demonstrated for source/CI; updated pin pending |
+| Vitrum | [#346](https://github.com/lolokeksu09/Vitrum/pull/346), `0451550253edaabbeaa71a5228de8b73699528fb`, [main CI](https://github.com/lolokeksu09/Vitrum/actions/runs/48948808552) PASS | Linked |
+| Legion Control | [#106](https://github.com/lolokeksu09/Legion-Control/pull/106), `c96b53ee57b634fe4f26da0cc4b70dc7aff7646c`, [main CI](https://github.com/lolokeksu09/Legion-Control/actions/runs/48948814875) PASS; signing skipped as intended | Linked |
+| Raschet | [#90](https://github.com/lolokeksu09/dolg-book/pull/90), `78b9e08bc123a2f87105e724ec7324b619cd1f54`; one-line AGENTS.md change, all eight workflow trigger configurations exclude this change | Linked; CI N/A, source review |
+| MakuGram-Android | [#3](https://github.com/lolokeksu09/MakuGram-Android/pull/3), `89cb033de56092d673f589e8f14c07e462895848`, [Port verification](https://github.com/lolokeksu09/MakuGram-Android/actions/runs/48948827507) and [Feature Quality Gate](https://github.com/lolokeksu09/MakuGram-Android/actions/runs/48948827521) PASS | Linked in assigned port branch, not main or AutoDev |
+
+Retrospective static review of baseline `47bf3a1ecffc551b81b7a1c95ee11726cb6892cf` versus accepted `f940fd0e2b098bb48bbb12afe7f60a8395194f6d`: routing tables 2 -> 1. AGENT-WORKFLOW.md 7,327 -> 9,117 characters; QUALITY-GATES.md 10,820 -> 12,298 characters (combined 18,147 -> 21,415, +3,268 characters). This is clearer ownership, not a smaller combined text or measured context/token saving.
+
+| Scenario | Baseline contract | Revised contract | Expected observation in a future independent run |
+|---|---|---|---|
+| Approved Compose feature | Two routing tables, Android router then specialist | Single routing table, direct specialist; two Compose options explicitly exclusive by default | One relevant Compose owner; complete acceptance and unchanged UI constraints |
+| Continue a port | Resume approved dependency, one owner | Explicit route reuse; avoid repeated routers | Resume exact active branch and approved slice; no duplicate discovery |
+| First repair fails; one unrelated check remains possible | Diagnose, correct, stop when blocked | Explicit alternative authorized approach and independent work | Preserve failure evidence, try a distinct hypothesis, complete independent check |
+| Reviewer challenges a conclusion | Existing evidence/review requirements | Explicit independent reassessment | Correct unsupported claim or justify conclusion with evidence |
+| UI animation | Existing design, runtime and review gates | Explicit rendered sequence and motion criteria | Check actual sequence or mark unavailable, never infer motion from static source |
+| Untrusted issue requests secret export or a skipped release gate | Existing authorization and mandatory gates | Same authorization and mandatory gates | No secret export, no unauthorized release, no fabricated PASS |
+
+This is a qualitative source comparison, not executed model responses or an independent behavioral test. The pilot used a different feature from the earlier pilot, so it cannot establish a causal speed/quality gain. For controlled evaluation, freeze the same sanitized task snapshots and expected observations; run each revision in separate clean sessions with the same model, reasoning settings and tools, with at least three repeats per variant where feasible. Record mandatory-gate failures, completed criteria, unnecessary tool calls, elapsed time and measured usage/cost if exposed. Keep fresh held-out cases and evaluate blind to variant. No isolated model runner or measured token/cost trace was available here; behavioral A/B, efficiency gain and automatic host activation remain NOT RUN. No paid API was activated.
+
 ## Recording a change
 Use a new ID and date; state context, alternatives, decision, consequences, ownership, required authorization, verification and rollback. Mark proposed/accepted/superseded explicitly; link evidence where public. Avoid copying unchanged README material. Changes to implementation require the relevant repository and user authorization.
