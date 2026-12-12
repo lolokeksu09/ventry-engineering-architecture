@@ -36,11 +36,17 @@ VEP unifies workflow ownership, not the skill packages themselves. It is a versi
 | Risk-bearing behavior | test-driven-development; establish a meaningful regression case |
 | Defensive security | security-assurance-router and focused review/remediation within authorized scope |
 | Agent setup or permission audit | agent-harness-audit; writing-skills for evaluation of skill instructions |
-| Context and reliability | ecc-workflow-companion where a handoff, research or evaluation gap warrants it |
+| Context and reliability | For a specific gap use ecc-context-retrieval (missing context), ecc-milestone-compaction (handoff), ecc-research-first (dependency choice) or ecc-project-learning (verified reusable lesson). Use ecc-workflow-companion for an explicit upstream ECC request or a remaining evaluation gap. |
 | Completion | verification-before-completion and repository-specific checks |
 | Integration handoff | requesting-code-review or finishing-a-development-branch where applicable |
 
 Use one phase owner across packages and normally one to three relevant specialists at a time. The table sets default ownership, not a mandatory checklist. For a known stack and task, select the specialist directly; do not invoke both routers merely to confirm the same selection. Do not select generic lifecycle, design or QA guidance again when the active owner already covers that responsibility. Explicit skill requests and distinct evidence needs may justify additional specialists. Honor requested expertise and necessary safety checks. Load the actual skill instructions before claiming application; record unavailable skills and fallback guidance. Do not copy upstream catalogs into project repositories, run duplicate review suites merely because two skills recommend them, or treat a named role as an independent agent.
+
+#### Compatibility and fallback
+
+- Resolve aliases once. `using-superpowers` and `ask-matt` delegate selection to `skill-router`; `tdd` delegates to `test-driven-development`. Preserve existing callers such as `implement` and `implement-spec`. Before retiring an entry, check inbound references, shared policy files and explicit calls, migrate callers and test the replacement.
+- When a project already defines a build, test or release procedure, follow that procedure. A local Android specialist can fill a gap without adding a second checklist. Keep unit tests, UI checks, APK validation and device acceptance as separate observations.
+- If remote memory is unavailable, continue from the approved task, repository state and available handoff. Record the unavailable operation and any missing evidence. Never claim a remote read or save succeeded without confirmation. Resume only the missing operation when service returns.
 
 ### Goal-directed execution (OpenAI guidance)
 
