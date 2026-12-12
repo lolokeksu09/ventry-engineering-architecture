@@ -2,20 +2,7 @@
 
 The roles below are responsibilities, not proof that autonomous agents or a particular host feature are installed. One agent can cover multiple roles. The orchestrator owns task state; component agents return evidence rather than granting permissions.
 
-| Task | Primary workflow | Specialist skills or tools |
-|---|---|---|
-| New product or unresolved design | Clarify requirements, compare alternatives, record acceptance criteria | brainstorming, writing-plans, design and platform specialists |
-| Existing approved plan | Execute current task with dependencies and checkpoints | executing-plans, relevant domain skills |
-| Reported fault | Reproduce and establish root cause before changing code | systematic-debugging, relevant diagnostics |
-| Risk-bearing behavior change | Define a failing case and regression checks | test-driven-development |
-| Android architecture | Inspect Kotlin/Java, state ownership, persistence and navigation | android-architecture-data |
-| Android UI | Inspect actual screens, states, adaptive layout and accessibility | android-compose-ui |
-| Build, release or device QA | Establish variant, revision, artifact identity and test target | android-build-release, android-device-qa |
-| Agent setup or permission audit | Inspect instruction boundaries, actual host activation and grants | agent-harness-audit |
-| Completion | Verify changed revision and affected paths | verification-before-completion |
-| Integration handoff | Review scope, evidence and remaining risk | requesting-code-review, finishing-a-development-branch when applicable |
-
-Select skills based on the actual task and available host tools, not by loading the whole catalog. These names refer to relevant skills in the previously selected engineering ecosystem; availability must be checked at execution time. Use the platform's installed instructions; do not download and execute arbitrary skill files.
+Select skills from the [single routing table below](#routing-and-ownership) according to the actual task, confirmed stack and host availability. Use installed guidance rather than executing arbitrary downloaded skill files.
 
 ## Lifecycle
 Intake → inventory → specification → plan → design where applicable → isolated implementation → verification → authorized delivery → handoff.
@@ -36,17 +23,24 @@ VEP unifies workflow ownership, not the skill packages themselves. It is a versi
 
 | Responsibility | Default route (when available) |
 |---|---|
-| Cross-package selection | skill-router; use the existing router, not a second catalog |
-| End-to-end feature lifecycle | production-engineering; an already active coordinator may retain task state |
-| Android specialization | android-engineering-router, then the applicable Android specialist |
+| Cross-package selection | skill-router when selection is needed; reuse the current route on continuation; no second catalog |
+| End-to-end feature lifecycle | production-engineering; retain the active coordinator and approved plan; executing-plans only when needed |
+| Unresolved product/design decision | brainstorming, with writing-plans for dependent or risky work |
+| Android architecture/data | android-architecture-data |
+| Android Compose implementation | android-compose-ui **or** android-jetpack-compose-expert; prefer the former for pinned upstream platform guidance; do not load both by default |
+| Android build/release | android-build-release; use generic CI or release guidance only for a distinct need |
+| Android device acceptance | android-device-qa; performance measurements use android-performance when needed |
+| Other Android-specific work | select the relevant platform/security, quality, performance or specialized-platform skill; use android-engineering-router only when the domain or upstream source needs selection |
 | Web / native design | unified-design-direction or unified-ui-audit; select the relevant design specialist |
 | Root-cause debugging | systematic-debugging; switch to diagnosing-bugs for difficult intermittent faults |
 | Risk-bearing behavior | test-driven-development; establish a meaningful regression case |
 | Defensive security | security-assurance-router and focused review/remediation within authorized scope |
+| Agent setup or permission audit | agent-harness-audit; writing-skills for evaluation of skill instructions |
 | Context and reliability | ecc-workflow-companion where a handoff, research or evaluation gap warrants it |
 | Completion | verification-before-completion and repository-specific checks |
+| Integration handoff | requesting-code-review or finishing-a-development-branch where applicable |
 
-Use one phase owner across packages and normally one to three relevant specialists at a time. Honor requested expertise and necessary safety checks. Load the actual skill instructions before claiming application; record unavailable skills and fallback guidance. Do not copy upstream catalogs into project repositories, run duplicate review suites merely because two skills recommend them, or treat a named role as an independent agent.
+Use one phase owner across packages and normally one to three relevant specialists at a time. The table sets default ownership, not a mandatory checklist. For a known stack and task, select the specialist directly; do not invoke both routers merely to confirm the same selection. Do not select generic lifecycle, design or QA guidance again when the active owner already covers that responsibility. Explicit skill requests and distinct evidence needs may justify additional specialists. Honor requested expertise and necessary safety checks. Load the actual skill instructions before claiming application; record unavailable skills and fallback guidance. Do not copy upstream catalogs into project repositories, run duplicate review suites merely because two skills recommend them, or treat a named role as an independent agent.
 
 ### Goal-directed execution (OpenAI guidance)
 
